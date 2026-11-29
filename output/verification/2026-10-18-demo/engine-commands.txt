@@ -1,0 +1,38 @@
+Task1 verification, 2026-10-18, Java 17.0.12, Maven 3.9.9
+Working directory: E:\桌面\人工智能课程设计\backend
+
+Initial command (failed before compilation; engine-red.txt):
+mvn -B -s .mvn/settings.xml -Dmaven.repo.local=../.cache/m2 test
+PowerShell did not preserve the dotted -D argument; local repository setting was not applied.
+
+Corrected missing-types red (engine-red-types.txt):
+mvn -B -s .mvn/settings.xml '-Dmaven.repo.local=../.cache/m2' test
+Expected missing GameEngine, HandEvaluator and BasicMcPolicy compilation errors observed before production code existed.
+
+First full-suite attempt (engine-green-attempt.txt), same corrected command:
+Task1: 10 tests passed. DemoHttpTest failed because the root application's configuration was still under construction.
+
+Contract reason red (engine-red-bust.txt):
+mvn -B -s .mvn/settings.xml '-Dmaven.repo.local=../.cache/m2' '-Dtest=GameEngineTest,HandEvaluatorTest,SeatRingTest,BasicMcPolicyTest' test
+15 tests, 1 failure: expected BUST, actual CHIPS_WON. Changed production reason to BUST.
+
+Later full-suite attempt (engine-full-suite.txt), same corrected full command:
+Task1: 16 tests passed. DemoHttpTest still failed while service work was in progress.
+
+Short BET/RAISE tests then encountered root DemoController referencing the not-yet-written DemoRoomService.
+To isolate only Task1 without editing another worker's source, compiled the four pure Java sources directly:
+javac --release 17 -encoding UTF-8 -d target/classes src/main/java/com/course/holdem/game/engine/GameEngine.java src/main/java/com/course/holdem/game/engine/HandEvaluator.java src/main/java/com/course/holdem/game/engine/SeatRing.java src/main/java/com/course/holdem/bot/BasicMcPolicy.java
+
+Short BET/RAISE red (engine-red-short-bet.txt):
+mvn -B -s .mvn/settings.xml '-Dmaven.repo.local=../.cache/m2' '-Dmaven.main.skip=true' '-Dtest=GameEngineTest' test
+12 tests, 2 failures: expected minimum 15/35, actual null. Permitted only the entire remaining stack below ordinary minimums.
+
+Short BET policy red (engine-red-short-policy.txt):
+mvn -B -s .mvn/settings.xml '-Dmaven.repo.local=../.cache/m2' '-Dmaven.main.skip=true' '-Dtest=BasicMcPolicyTest' test
+4 tests, 1 failure: expected ALL_IN, actual BET. Policy now explicitly chooses ALL_IN below ordinary minimums.
+
+Final focused green (engine-green.txt), after repeating the direct Java 17 compilation:
+mvn -B -s .mvn/settings.xml '-Dmaven.repo.local=../.cache/m2' '-Dmaven.main.skip=true' '-Dtest=GameEngineTest,HandEvaluatorTest,SeatRingTest,BasicMcPolicyTest' test
+19 tests, 0 failures, 0 errors, 0 skipped. BUILD SUCCESS at 2026-10-18T10:51:57+08:00.
+Contains the deterministic 1000-hand legal action invariant run; this is correctness evidence, not a performance benchmark.
+Root agent must run the ordinary full clean build after finishing service sources; the final isolated command deliberately skips their compilation.

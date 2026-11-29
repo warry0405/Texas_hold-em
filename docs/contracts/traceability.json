@@ -1,0 +1,1502 @@
+{
+  "documentVersion": "0.4",
+  "protocolVersion": "1.0",
+  "implementationStatus": "PLANNED",
+  "http": [
+    {
+      "id": "H01",
+      "method": "get",
+      "path": "/auth/csrf",
+      "operationId": "getCsrf",
+      "frontend": "authApi.getCsrf",
+      "frontendFile": "frontend/src/api/auth.ts",
+      "backend": "AuthController#getCsrf",
+      "backendPackage": "com.course.holdem.auth",
+      "page": "登录/注册/会话恢复",
+      "requestModel": null,
+      "responseModel": "CsrfData",
+      "requirements": [
+        "F01"
+      ],
+      "tests": [
+        "C_H01"
+      ],
+      "errors": [
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "PUBLIC",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetCsrfResponse",
+      "parameters": [],
+      "examples": {
+        "response": "H01_response",
+        "errors": [
+          "H01_error_500",
+          "H01_error_503"
+        ]
+      },
+      "testAssertions": "匿名调用建立会话并获得可用CSRF；不返回Session ID。",
+      "group": "auth"
+    },
+    {
+      "id": "H02",
+      "method": "post",
+      "path": "/auth/register",
+      "operationId": "register",
+      "frontend": "authApi.register",
+      "frontendFile": "frontend/src/api/auth.ts",
+      "backend": "AuthController#register",
+      "backendPackage": "com.course.holdem.auth",
+      "page": "/register",
+      "requestModel": "RegisterRequest",
+      "responseModel": "UserIdData",
+      "requirements": [
+        "F01"
+      ],
+      "tests": [
+        "C_H02"
+      ],
+      "errors": [
+        "USERNAME_EXISTS",
+        "VALIDATION_ERROR",
+        "CSRF_INVALID",
+        "RATE_LIMITED",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "ANONYMOUS_SESSION_CSRF",
+      "successStatus": 201,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "RegisterResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H02_request",
+        "response": "H02_response",
+        "errors": [
+          "H02_error_400",
+          "H02_error_403",
+          "H02_error_409",
+          "H02_error_429",
+          "H02_error_500",
+          "H02_error_503"
+        ]
+      },
+      "testAssertions": "合法注册返回201；重复用户名409 USERNAME_EXISTS；缺CSRF403；数据库只保存哈希。",
+      "group": "auth"
+    },
+    {
+      "id": "H03",
+      "method": "post",
+      "path": "/auth/login",
+      "operationId": "login",
+      "frontend": "authApi.login",
+      "frontendFile": "frontend/src/api/auth.ts",
+      "backend": "AuthController#login",
+      "backendPackage": "com.course.holdem.auth",
+      "page": "/login",
+      "requestModel": "LoginRequest",
+      "responseModel": "ProfileData",
+      "requirements": [
+        "F01"
+      ],
+      "tests": [
+        "C_H03"
+      ],
+      "errors": [
+        "INVALID_CREDENTIALS",
+        "CSRF_INVALID",
+        "RATE_LIMITED",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "ANONYMOUS_SESSION_CSRF",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "LoginResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H03_request",
+        "response": "H03_response",
+        "errors": [
+          "H03_error_401",
+          "H03_error_403",
+          "H03_error_429",
+          "H03_error_500",
+          "H03_error_503",
+          "H03_error_400"
+        ]
+      },
+      "testAssertions": "正确凭证建立Session；错误凭证401 INVALID_CREDENTIALS；登录后更新CSRF。",
+      "group": "auth"
+    },
+    {
+      "id": "H04",
+      "method": "post",
+      "path": "/auth/logout",
+      "operationId": "logout",
+      "frontend": "authApi.logout",
+      "frontendFile": "frontend/src/api/auth.ts",
+      "backend": "AuthController#logout",
+      "backendPackage": "com.course.holdem.auth",
+      "page": "全站退出",
+      "requestModel": "Empty",
+      "responseModel": "Empty",
+      "requirements": [
+        "F01",
+        "F11"
+      ],
+      "tests": [
+        "C_H04"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "LogoutResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H04_request",
+        "response": "H04_response",
+        "errors": [
+          "H04_error_401",
+          "H04_error_403",
+          "H04_error_500",
+          "H04_error_503",
+          "H04_error_400"
+        ]
+      },
+      "testAssertions": "成功后原HTTP身份与WS均失效；进行中座位按断线政策处理，不撤销下注。",
+      "group": "auth"
+    },
+    {
+      "id": "H05",
+      "method": "get",
+      "path": "/me",
+      "operationId": "getMe",
+      "frontend": "profileApi.getMe",
+      "frontendFile": "frontend/src/api/profile.ts",
+      "backend": "ProfileController#getMe",
+      "backendPackage": "com.course.holdem.profile",
+      "page": "/lobby、/profile、刷新恢复",
+      "requestModel": null,
+      "responseModel": "MeData",
+      "requirements": [
+        "F02",
+        "F11"
+      ],
+      "tests": [
+        "C_H05"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetMeResponse",
+      "parameters": [],
+      "examples": {
+        "response": "H05_response",
+        "errors": [
+          "H05_error_401",
+          "H05_error_500",
+          "H05_error_503"
+        ]
+      },
+      "testAssertions": "返回两类战绩和currentRoomId；昵称/积分字段与页面对应；未登录401。 登录页面以外每60s复用同一全局查询续期Session；WS PING不续期，401停止自动重连。",
+      "group": "profile"
+    },
+    {
+      "id": "H06",
+      "method": "patch",
+      "path": "/me",
+      "operationId": "updateMe",
+      "frontend": "profileApi.updateMe",
+      "frontendFile": "frontend/src/api/profile.ts",
+      "backend": "ProfileController#updateMe",
+      "backendPackage": "com.course.holdem.profile",
+      "page": "/profile",
+      "requestModel": "ProfileUpdateRequest",
+      "responseModel": "ProfileData",
+      "requirements": [
+        "F02"
+      ],
+      "tests": [
+        "C_H06"
+      ],
+      "errors": [
+        "VALIDATION_ERROR",
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "UpdateMeResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H06_request",
+        "response": "H06_response",
+        "errors": [
+          "H06_error_400",
+          "H06_error_401",
+          "H06_error_403",
+          "H06_error_500",
+          "H06_error_503"
+        ]
+      },
+      "testAssertions": "更新昵称头像后重新读取一致；传入points或未知字段400；不允许改他人资料。",
+      "group": "profile"
+    },
+    {
+      "id": "H07",
+      "method": "get",
+      "path": "/rooms",
+      "operationId": "listRooms",
+      "frontend": "roomApi.listRooms",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#listRooms",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/lobby",
+      "requestModel": null,
+      "responseModel": "RoomPage",
+      "requirements": [
+        "F03"
+      ],
+      "tests": [
+        "C_H07"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "VALIDATION_ERROR",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "ListRoomsResponse",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "description": "page"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "description": "pageSize"
+        },
+        {
+          "name": "tableCapacity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/TableCapacity"
+          },
+          "description": "tableCapacity"
+        }
+      ],
+      "examples": {
+        "response": "H07_response",
+        "errors": [
+          "H07_error_400",
+          "H07_error_401",
+          "H07_error_500",
+          "H07_error_503"
+        ]
+      },
+      "testAssertions": "只返回公开真人空位房；分页和容量筛选生效；不包含手牌。",
+      "group": "room"
+    },
+    {
+      "id": "H08",
+      "method": "post",
+      "path": "/rooms",
+      "operationId": "createRoom",
+      "frontend": "roomApi.createRoom",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#createRoom",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/lobby",
+      "requestModel": "CreateRoomRequest",
+      "responseModel": "RoomJoinedData",
+      "requirements": [
+        "F03",
+        "F07",
+        "F12"
+      ],
+      "tests": [
+        "C_H08"
+      ],
+      "errors": [
+        "VALIDATION_ERROR",
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "ALREADY_IN_ROOM",
+        "CAPACITY_NOT_ENABLED",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 201,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "CreateRoomResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H08_request",
+        "response": "H08_response",
+        "errors": [
+          "H08_error_400",
+          "H08_error_401",
+          "H08_error_403",
+          "H08_error_404",
+          "H08_error_409",
+          "H08_error_500",
+          "H08_error_503"
+        ]
+      },
+      "testAssertions": "2人房创建成功；6/8/9首版409 CAPACITY_NOT_ENABLED；模板权限、已有房间和人机私密规则正确。",
+      "group": "room"
+    },
+    {
+      "id": "H09",
+      "method": "post",
+      "path": "/rooms/join",
+      "operationId": "joinRoom",
+      "frontend": "roomApi.joinRoom",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#joinRoom",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/lobby",
+      "requestModel": "JoinRoomRequest",
+      "responseModel": "RoomJoinedData",
+      "requirements": [
+        "F03"
+      ],
+      "tests": [
+        "C_H09"
+      ],
+      "errors": [
+        "VALIDATION_ERROR",
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "ROOM_NOT_FOUND",
+        "ROOM_FULL",
+        "ALREADY_IN_ROOM",
+        "MATCH_STARTED",
+        "FORBIDDEN",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "JoinRoomResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H09_request",
+        "response": "H09_response",
+        "errors": [
+          "H09_error_400",
+          "H09_error_401",
+          "H09_error_403",
+          "H09_error_404",
+          "H09_error_409",
+          "H09_error_500",
+          "H09_error_503"
+        ]
+      },
+      "testAssertions": "按6位房间号加入；满房/已开场拒绝；并发最后空位仅一人成功。",
+      "group": "room"
+    },
+    {
+      "id": "H10",
+      "method": "get",
+      "path": "/rooms/{roomId}",
+      "operationId": "getRoomSnapshot",
+      "frontend": "roomApi.getRoomSnapshot",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#getRoomSnapshot",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/rooms/:roomId",
+      "requestModel": null,
+      "responseModel": "RoomSnapshot",
+      "requirements": [
+        "F03",
+        "F11"
+      ],
+      "tests": [
+        "C_H10"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "ROOM_NOT_FOUND",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetRoomSnapshotResponse",
+      "parameters": [
+        {
+          "name": "roomId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/Uuid"
+          },
+          "description": "roomId"
+        }
+      ],
+      "examples": {
+        "response": "H10_response",
+        "errors": [
+          "H10_error_401",
+          "H10_error_403",
+          "H10_error_404",
+          "H10_error_500",
+          "H10_error_503",
+          "H10_error_400"
+        ]
+      },
+      "testAssertions": "同一房间A/B快照各自脱敏；未公开对手牌为null；外人403，容量等于seats长度。 当前手actions与E03一致，pendingPersistence只在保存暂停时非空。",
+      "group": "room"
+    },
+    {
+      "id": "H11",
+      "method": "post",
+      "path": "/matchmaking",
+      "operationId": "startMatchmaking",
+      "frontend": "roomApi.startMatchmaking",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#startMatchmaking",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/lobby",
+      "requestModel": "MatchmakingRequest",
+      "responseModel": "RoomJoinedData",
+      "requirements": [
+        "F04"
+      ],
+      "tests": [
+        "C_H11"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "VALIDATION_ERROR",
+        "ALREADY_IN_ROOM",
+        "CAPACITY_NOT_ENABLED",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "StartMatchmakingResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H11_request",
+        "response": "H11_response",
+        "errors": [
+          "H11_error_400",
+          "H11_error_401",
+          "H11_error_403",
+          "H11_error_409",
+          "H11_error_500",
+          "H11_error_503"
+        ]
+      },
+      "testAssertions": "只匹配请求容量和真人房；并发不超座；重复点击不让账号占两房。",
+      "group": "room"
+    },
+    {
+      "id": "H12",
+      "method": "delete",
+      "path": "/matchmaking",
+      "operationId": "cancelMatchmaking",
+      "frontend": "roomApi.cancelMatchmaking",
+      "frontendFile": "frontend/src/api/room.ts",
+      "backend": "RoomController#cancelMatchmaking",
+      "backendPackage": "com.course.holdem.lobby",
+      "page": "/lobby",
+      "requestModel": "Empty",
+      "responseModel": "Empty",
+      "requirements": [
+        "F04"
+      ],
+      "tests": [
+        "C_H12"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "MATCH_STARTED",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR",
+        "REQUEST_ID_CONFLICT"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "CancelMatchmakingResponse",
+      "parameters": [
+        {
+          "in": "header",
+          "name": "X-Request-ID",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/Uuid"
+          },
+          "description": "本次取消请求的UUID，重发沿用；同时作为ROOM_LEFT.requestId"
+        }
+      ],
+      "examples": {
+        "request": "H12_request",
+        "response": "H12_response",
+        "errors": [
+          "H12_error_401",
+          "H12_error_403",
+          "H12_error_409",
+          "H12_error_500",
+          "H12_error_503",
+          "H12_error_400"
+        ],
+        "header": "H12_request_id_header"
+      },
+      "testAssertions": "仅取消本人的QUICK_MATCH未开场占座；无匹配或手动占座200无副作用；匹配已开场409；X-Request-ID幂等，成功释放发E08 MATCHMAKING_CANCELLED；旧重发不取消新入座。",
+      "group": "room"
+    },
+    {
+      "id": "H13",
+      "method": "get",
+      "path": "/deck-templates",
+      "operationId": "listDeckTemplates",
+      "frontend": "deckApi.listDeckTemplates",
+      "frontendFile": "frontend/src/api/deck.ts",
+      "backend": "DeckController#listDeckTemplates",
+      "backendPackage": "com.course.holdem.deck",
+      "page": "/decks、创建房间",
+      "requestModel": null,
+      "responseModel": "DeckPage",
+      "requirements": [
+        "F07"
+      ],
+      "tests": [
+        "C_H13"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "VALIDATION_ERROR",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "ListDeckTemplatesResponse",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "description": "page"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "description": "pageSize"
+        }
+      ],
+      "examples": {
+        "response": "H13_response",
+        "errors": [
+          "H13_error_400",
+          "H13_error_401",
+          "H13_error_500",
+          "H13_error_503"
+        ]
+      },
+      "testAssertions": "只列系统及本人有效模板，分页total正确；不列他人私有模板。",
+      "group": "deck"
+    },
+    {
+      "id": "H14",
+      "method": "post",
+      "path": "/deck-templates",
+      "operationId": "createDeckTemplate",
+      "frontend": "deckApi.createDeckTemplate",
+      "frontendFile": "frontend/src/api/deck.ts",
+      "backend": "DeckController#createDeckTemplate",
+      "backendPackage": "com.course.holdem.deck",
+      "page": "/decks",
+      "requestModel": "DeckCreateRequest",
+      "responseModel": "DeckSavedData",
+      "requirements": [
+        "F07"
+      ],
+      "tests": [
+        "C_H14"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "DECK_INVALID",
+        "VALIDATION_ERROR",
+        "TEMPLATE_LIMIT",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 201,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "CreateDeckTemplateResponse",
+      "parameters": [],
+      "examples": {
+        "request": "H14_request",
+        "response": "H14_response",
+        "errors": [
+          "H14_error_400",
+          "H14_error_401",
+          "H14_error_403",
+          "H14_error_409",
+          "H14_error_500",
+          "H14_error_503"
+        ]
+      },
+      "testAssertions": "52张唯一合法牌才保存；重复/缺牌DECK_INVALID；20个模板上限TEMPLATE_LIMIT。",
+      "group": "deck"
+    },
+    {
+      "id": "H15",
+      "method": "get",
+      "path": "/deck-templates/{id}",
+      "operationId": "getDeckTemplate",
+      "frontend": "deckApi.getDeckTemplate",
+      "frontendFile": "frontend/src/api/deck.ts",
+      "backend": "DeckController#getDeckTemplate",
+      "backendPackage": "com.course.holdem.deck",
+      "page": "/decks",
+      "requestModel": null,
+      "responseModel": "DeckDetail",
+      "requirements": [
+        "F07"
+      ],
+      "tests": [
+        "C_H15"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetDeckTemplateResponse",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/DbId"
+          },
+          "description": "id"
+        }
+      ],
+      "examples": {
+        "response": "H15_response",
+        "errors": [
+          "H15_error_401",
+          "H15_error_403",
+          "H15_error_404",
+          "H15_error_500",
+          "H15_error_503",
+          "H15_error_400"
+        ]
+      },
+      "testAssertions": "本人/系统可读；别人模板403；删除/不存在404。",
+      "group": "deck"
+    },
+    {
+      "id": "H16",
+      "method": "patch",
+      "path": "/deck-templates/{id}",
+      "operationId": "updateDeckTemplate",
+      "frontend": "deckApi.updateDeckTemplate",
+      "frontendFile": "frontend/src/api/deck.ts",
+      "backend": "DeckController#updateDeckTemplate",
+      "backendPackage": "com.course.holdem.deck",
+      "page": "/decks",
+      "requestModel": "DeckUpdateRequest",
+      "responseModel": "DeckSavedData",
+      "requirements": [
+        "F07"
+      ],
+      "tests": [
+        "C_H16"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "DECK_INVALID",
+        "VERSION_CONFLICT",
+        "VALIDATION_ERROR",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "UpdateDeckTemplateResponse",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/DbId"
+          },
+          "description": "id"
+        }
+      ],
+      "examples": {
+        "request": "H16_request",
+        "response": "H16_response",
+        "errors": [
+          "H16_error_400",
+          "H16_error_401",
+          "H16_error_403",
+          "H16_error_404",
+          "H16_error_409",
+          "H16_error_500",
+          "H16_error_503"
+        ]
+      },
+      "testAssertions": "expectedVersion一致才更新；旧版本409；完整牌组校验；已开房快照不变。",
+      "group": "deck"
+    },
+    {
+      "id": "H17",
+      "method": "delete",
+      "path": "/deck-templates/{id}",
+      "operationId": "deleteDeckTemplate",
+      "frontend": "deckApi.deleteDeckTemplate",
+      "frontendFile": "frontend/src/api/deck.ts",
+      "backend": "DeckController#deleteDeckTemplate",
+      "backendPackage": "com.course.holdem.deck",
+      "page": "/decks",
+      "requestModel": null,
+      "responseModel": "Empty",
+      "requirements": [
+        "F07"
+      ],
+      "tests": [
+        "C_H17"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "VERSION_CONFLICT",
+        "VALIDATION_ERROR",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "DeleteDeckTemplateResponse",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/DbId"
+          },
+          "description": "id"
+        },
+        {
+          "name": "expectedVersion",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/Version"
+          },
+          "description": "expectedVersion"
+        }
+      ],
+      "examples": {
+        "response": "H17_response",
+        "errors": [
+          "H17_error_400",
+          "H17_error_401",
+          "H17_error_403",
+          "H17_error_404",
+          "H17_error_409",
+          "H17_error_500",
+          "H17_error_503"
+        ]
+      },
+      "testAssertions": "软删除本人模板；系统模板403；缺版本400；历史快照仍可读。",
+      "group": "deck"
+    },
+    {
+      "id": "H18",
+      "method": "get",
+      "path": "/history/matches",
+      "operationId": "listMatches",
+      "frontend": "historyApi.listMatches",
+      "frontendFile": "frontend/src/api/history.ts",
+      "backend": "HistoryController#listMatches",
+      "backendPackage": "com.course.holdem.history",
+      "page": "/history",
+      "requestModel": null,
+      "responseModel": "MatchPage",
+      "requirements": [
+        "F09"
+      ],
+      "tests": [
+        "C_H18"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "VALIDATION_ERROR",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "ListMatchesResponse",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "description": "page"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "description": "pageSize"
+        },
+        {
+          "name": "tableCapacity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/TableCapacity"
+          },
+          "description": "tableCapacity"
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/Mode"
+          },
+          "description": "mode"
+        }
+      ],
+      "examples": {
+        "response": "H18_response",
+        "errors": [
+          "H18_error_400",
+          "H18_error_401",
+          "H18_error_500",
+          "H18_error_503"
+        ]
+      },
+      "testAssertions": "只列本人比赛；模式/容量/分页筛选正确；opponents为数组，未结束不虚构赢家。 MatchSummary.endReason来自game_match.end_reason，ACTIVE=null，终态状态/原因匹配，不能用最后一手原因猜测。",
+      "group": "history"
+    },
+    {
+      "id": "H19",
+      "method": "get",
+      "path": "/history/matches/{id}",
+      "operationId": "getMatch",
+      "frontend": "historyApi.getMatch",
+      "frontendFile": "frontend/src/api/history.ts",
+      "backend": "HistoryController#getMatch",
+      "backendPackage": "com.course.holdem.history",
+      "page": "/history/:matchId",
+      "requestModel": null,
+      "responseModel": "MatchDetail",
+      "requirements": [
+        "F09"
+      ],
+      "tests": [
+        "C_H19"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetMatchResponse",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/DbId"
+          },
+          "description": "id"
+        }
+      ],
+      "examples": {
+        "response": "H19_response",
+        "errors": [
+          "H19_error_401",
+          "H19_error_403",
+          "H19_error_404",
+          "H19_error_500",
+          "H19_error_503",
+          "H19_error_400"
+        ]
+      },
+      "testAssertions": "仅参与者可读；participants覆盖开场全体，hands不含未公开底牌。 MatchSummary.endReason来自game_match.end_reason，ACTIVE=null，终态状态/原因匹配，不能用最后一手原因猜测。",
+      "group": "history"
+    },
+    {
+      "id": "H20",
+      "method": "get",
+      "path": "/history/hands/{id}",
+      "operationId": "getHand",
+      "frontend": "historyApi.getHand",
+      "frontendFile": "frontend/src/api/history.ts",
+      "backend": "HistoryController#getHand",
+      "backendPackage": "com.course.holdem.history",
+      "page": "/history/:matchId",
+      "requestModel": null,
+      "responseModel": "HandDetail",
+      "requirements": [
+        "F09",
+        "F12"
+      ],
+      "tests": [
+        "C_H20"
+      ],
+      "errors": [
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "RESOURCE_NOT_FOUND",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE",
+        "VALIDATION_ERROR"
+      ],
+      "auth": "SESSION",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetHandResponse",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "models.schema.json#/$defs/DbId"
+          },
+          "description": "id"
+        }
+      ],
+      "examples": {
+        "response": "H20_response",
+        "errors": [
+          "H20_error_401",
+          "H20_error_403",
+          "H20_error_404",
+          "H20_error_500",
+          "H20_error_503",
+          "H20_error_400"
+        ]
+      },
+      "testAssertions": "仅参与者可读；按公开策略返回底牌；中止手标注缺失时间线；电脑无样本时equity=null。 BotDecisionView.seat来自bot_decision.seat；按handId+turnId+seat关联BOT动作，不靠数组位置。",
+      "group": "history"
+    },
+    {
+      "id": "H21",
+      "method": "get",
+      "path": "/rules",
+      "operationId": "getRules",
+      "frontend": "systemApi.getRules",
+      "frontendFile": "frontend/src/api/system.ts",
+      "backend": "SystemController#getRules",
+      "backendPackage": "com.course.holdem.common",
+      "page": "/rules",
+      "requestModel": null,
+      "responseModel": "RulesData",
+      "requirements": [
+        "F08"
+      ],
+      "tests": [
+        "C_H21"
+      ],
+      "errors": [
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "PUBLIC",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetRulesResponse",
+      "parameters": [],
+      "examples": {
+        "response": "H21_response",
+        "errors": [
+          "H21_error_500",
+          "H21_error_503"
+        ]
+      },
+      "testAssertions": "匿名可读；规则版本明确；下注总额、认输与恢复文本和实现一致。",
+      "group": "system"
+    },
+    {
+      "id": "H22",
+      "method": "get",
+      "path": "/health",
+      "operationId": "getHealth",
+      "frontend": "systemApi.getHealth",
+      "frontendFile": "frontend/src/api/system.ts",
+      "backend": "SystemController#getHealth",
+      "backendPackage": "com.course.holdem.common",
+      "page": "启动/健康检查",
+      "requestModel": null,
+      "responseModel": "HealthData",
+      "requirements": [
+        "F13"
+      ],
+      "tests": [
+        "C_H22"
+      ],
+      "errors": [
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "PUBLIC",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetHealthResponse",
+      "parameters": [],
+      "examples": {
+        "response": "H22_response",
+        "errors": [
+          "H22_error_500",
+          "H22_error_503"
+        ]
+      },
+      "testAssertions": "只暴露状态和版本，不返回数据库连接串或环境变量。",
+      "group": "system"
+    },
+    {
+      "id": "H23",
+      "method": "get",
+      "path": "/capabilities",
+      "operationId": "getCapabilities",
+      "frontend": "systemApi.getCapabilities",
+      "frontendFile": "frontend/src/api/system.ts",
+      "backend": "SystemController#getCapabilities",
+      "backendPackage": "com.course.holdem.common",
+      "page": "/lobby、创建房间、匹配",
+      "requestModel": null,
+      "responseModel": "Capabilities",
+      "requirements": [
+        "F03",
+        "F05",
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "tests": [
+        "C_H23"
+      ],
+      "errors": [
+        "INTERNAL_ERROR",
+        "PERSISTENCE_UNAVAILABLE"
+      ],
+      "auth": "PUBLIC",
+      "successStatus": 200,
+      "implementationStatus": "PLANNED",
+      "envelopeModel": "GetCapabilitiesResponse",
+      "parameters": [],
+      "examples": {
+        "response": "H23_response",
+        "errors": [
+          "H23_error_500",
+          "H23_error_503"
+        ]
+      },
+      "testAssertions": "首版返回容量[2]和两模式；不能将预留枚举6/8/9误报为已启用。",
+      "group": "system"
+    }
+  ],
+  "clientCommands": [
+    {
+      "id": "W01",
+      "type": "READY_MATCH",
+      "schema": "READY_MATCHCommand",
+      "frontend": "gameSocket.readyMatch",
+      "backend": "RoomCommandHandler#readyMatch",
+      "requirements": [
+        "F05"
+      ],
+      "tests": [
+        "C_W01"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W01_command",
+      "testAssertions": "设置本人准备不直接开场；同值重复不制造新状态；比赛进行中拒绝。 MATCH_RESULT首个ready=true原子清旧场/日志/底牌/结果，其他真人未准备、BOT自动准备；同值false不清场。"
+    },
+    {
+      "id": "W02",
+      "type": "START_MATCH",
+      "schema": "START_MATCHCommand",
+      "frontend": "gameSocket.startMatch",
+      "backend": "RoomCommandHandler#startMatch",
+      "requirements": [
+        "F05"
+      ],
+      "tests": [
+        "C_W02"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W02_command",
+      "testAssertions": "校验后建立START_MATCH保存操作并ACK；首场/首手同事务，提交前不发牌；重试不创建重复比赛。"
+    },
+    {
+      "id": "W03",
+      "type": "GAME_ACTION",
+      "schema": "GAME_ACTIONCommand",
+      "frontend": "gameSocket.act",
+      "backend": "RoomCommandHandler#act",
+      "requirements": [
+        "F06"
+      ],
+      "tests": [
+        "C_W03"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W03_command",
+      "testAssertions": "本人回合、手ID、版本、raiseTo均正确才执行；同requestId不重复扣筹码；六类动作分别覆盖。"
+    },
+    {
+      "id": "W04",
+      "type": "MATCH_SURRENDER",
+      "schema": "MATCH_SURRENDERCommand",
+      "frontend": "gameSocket.surrenderMatch",
+      "backend": "RoomCommandHandler#surrenderMatch",
+      "requirements": [
+        "F10"
+      ],
+      "tests": [
+        "C_W04"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W04_command",
+      "testAssertions": "当前match匹配才接受；手中不退款；按规则延后；重复申请不重复结束。"
+    },
+    {
+      "id": "W05",
+      "type": "LEAVE_ROOM",
+      "schema": "LEAVE_ROOMCommand",
+      "frontend": "gameSocket.leaveRoom",
+      "backend": "RoomCommandHandler#leaveRoom",
+      "requirements": [
+        "F03",
+        "F10"
+      ],
+      "tests": [
+        "C_W05"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W05_command",
+      "testAssertions": "等待时ACK+E08释放；手中先ACK+快照，提交后E08；账户回执早于成员校验，关房后重发不重复释放。 本人已认输时只追加延后离房，不重复认输。"
+    },
+    {
+      "id": "W06",
+      "type": "PERSISTENCE_RETRY",
+      "schema": "PERSISTENCE_RETRYCommand",
+      "frontend": "gameSocket.retryPersistence",
+      "backend": "RoomCommandHandler#retryPersistence",
+      "requirements": [
+        "F13"
+      ],
+      "tests": [
+        "C_W06"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W06_command",
+      "testAssertions": "仅重试pendingPersistence.operationId；无handId也可重试开场/开手；不匹配返回PERSISTENCE_OPERATION_MISMATCH；同操作单飞。"
+    },
+    {
+      "id": "W07",
+      "type": "SNAPSHOT_REQUEST",
+      "schema": "SNAPSHOT_REQUESTCommand",
+      "frontend": "gameSocket.requestSnapshot",
+      "backend": "RoomCommandHandler#requestSnapshot",
+      "requirements": [
+        "F11"
+      ],
+      "tests": [
+        "C_W07"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W07_command",
+      "testAssertions": "只返回连接身份的视图；无需expectedVersion；不得返回别人未公开底牌。"
+    },
+    {
+      "id": "W08",
+      "type": "PING",
+      "schema": "PINGCommand",
+      "frontend": "gameSocket.ping",
+      "backend": "RoomCommandHandler#ping",
+      "requirements": [
+        "F11"
+      ],
+      "tests": [
+        "C_W08"
+      ],
+      "page": "/rooms/:roomId",
+      "implementationStatus": "PLANNED",
+      "example": "W08_command",
+      "testAssertions": "PONG回传同requestId和serverTime；不延长回合或房间业务闲置期限。"
+    }
+  ],
+  "serverEvents": [
+    {
+      "id": "E01",
+      "type": "CONNECTION_READY",
+      "schema": "CONNECTION_READYEvent",
+      "frontend": "gameSocket.onConnectionReady",
+      "backend": "GameEventPublisher#connectionReady",
+      "requirements": [
+        "F01",
+        "F11"
+      ],
+      "tests": [
+        "C_E01"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E01_event",
+      "testAssertions": "只向已鉴权连接发送，currentRoomId可找回座位；不会重复建立身份。"
+    },
+    {
+      "id": "E02",
+      "type": "COMMAND_ACK",
+      "schema": "COMMAND_ACKEvent",
+      "frontend": "gameSocket.onCommandAck",
+      "backend": "GameEventPublisher#commandAck",
+      "requirements": [
+        "F06",
+        "F13"
+      ],
+      "tests": [
+        "C_E02"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E02_event",
+      "testAssertions": "成功版本必填；ROOM_NOT_FOUND/FORBIDDEN拒绝的stateVersion为null且acceptedVersion为null；其他拒绝有真实版本；重发保留原acceptedVersion。"
+    },
+    {
+      "id": "E03",
+      "type": "ROOM_SNAPSHOT",
+      "schema": "ROOM_SNAPSHOTEvent",
+      "frontend": "gameSocket.onRoomSnapshot",
+      "backend": "GameEventPublisher#roomSnapshot",
+      "requirements": [
+        "F05",
+        "F06",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "tests": [
+        "C_E03"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E03_event",
+      "testAssertions": "外壳与data一致；actions连续、有界且能重连恢复；保存暂停必须带操作；不泄露底牌；同手结果不重复播放。"
+    },
+    {
+      "id": "E04",
+      "type": "ROOM_CLOSED",
+      "schema": "ROOM_CLOSEDEvent",
+      "frontend": "gameSocket.onRoomClosed",
+      "backend": "GameEventPublisher#roomClosed",
+      "requirements": [
+        "F03"
+      ],
+      "tests": [
+        "C_E04"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E04_event",
+      "testAssertions": "清理对应房间视图和按钮；不能误清理之后进入的新房间。"
+    },
+    {
+      "id": "E05",
+      "type": "SESSION_EXPIRED",
+      "schema": "SESSION_EXPIREDEvent",
+      "frontend": "gameSocket.onSessionExpired",
+      "backend": "GameEventPublisher#sessionExpired",
+      "requirements": [
+        "F01"
+      ],
+      "tests": [
+        "C_E05"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E05_event",
+      "testAssertions": "关闭游戏输入，清理身份后重新登录；不宣称服务器已退款或判输。"
+    },
+    {
+      "id": "E06",
+      "type": "PONG",
+      "schema": "PONGEvent",
+      "frontend": "gameSocket.onPong",
+      "backend": "GameEventPublisher#pong",
+      "requirements": [
+        "F11"
+      ],
+      "tests": [
+        "C_E06"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E06_event",
+      "testAssertions": "更新时差估计和连接状态，不能改变服务端deadline。"
+    },
+    {
+      "id": "E07",
+      "type": "ERROR",
+      "schema": "ERROREvent",
+      "frontend": "gameSocket.onError",
+      "backend": "GameEventPublisher#error",
+      "requirements": [
+        "F13"
+      ],
+      "tests": [
+        "C_E07"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E07_event",
+      "testAssertions": "非法帧/限流有明确code；不把协议错误当业务成功，不泄露异常栈。"
+    },
+    {
+      "id": "E08",
+      "type": "ROOM_LEFT",
+      "schema": "ROOM_LEFTEvent",
+      "frontend": "gameSocket.onRoomLeft",
+      "backend": "GameEventPublisher#roomLeft",
+      "requirements": [
+        "F03",
+        "F10",
+        "F11",
+        "F04"
+      ],
+      "tests": [
+        "C_E08"
+      ],
+      "implementationStatus": "PLANNED",
+      "example": "E08_event",
+      "testAssertions": "仅本人收到；按roomId+requestId关联原入房代次；重新加入同房不被旧回执清除；关房后可重放；不附成员快照。 HTTP H12取消事件用X-Request-ID关联本地入房代次；no-op不发离房事件。"
+    }
+  ],
+  "requirements": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "M01",
+    "M02",
+    "M03"
+  ]
+}

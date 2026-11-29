@@ -1,0 +1,197 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.course:holdem >--------------------------
+[INFO] Building Holdem local demo 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.pom
+[INFO] Downloaded from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.pom (4.9 kB at 5.5 kB/s)
+[INFO] Downloading from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/surefire/surefire/3.5.6/surefire-3.5.6.pom
+[INFO] Downloaded from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/surefire/surefire/3.5.6/surefire-3.5.6.pom (19 kB at 36 kB/s)
+[INFO] Downloading from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/maven-parent/47/maven-parent-47.pom
+[INFO] Downloaded from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/maven-parent/47/maven-parent-47.pom (54 kB at 125 kB/s)
+[INFO] Downloading from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/apache/37/apache-37.pom
+[INFO] Downloaded from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/apache/37/apache-37.pom (26 kB at 70 kB/s)
+[INFO] Downloading from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.jar
+[INFO] Downloaded from nexus-aliyun: http://maven.aliyun.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.jar (47 kB at 85 kB/s)
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ holdem ---
+[INFO] skip non existing resourceDirectory E:\����\�˹����ܿγ����\backend\src\main\resources
+[INFO] skip non existing resourceDirectory E:\����\�˹����ܿγ����\backend\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ holdem ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ holdem ---
+[INFO] skip non existing resourceDirectory E:\����\�˹����ܿγ����\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ holdem ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[3,37] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: ����� com.course.holdem.game.engine
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[8,33] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[10,12] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[86,33] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[92,35] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[10,26] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[10,59] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[11,27] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[15,44] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[17,26] �Ҳ�������
+  ����:   �� BasicMcPolicy
+  λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[28,26] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[28,59] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[29,27] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[32,32] �Ҳ�������
+  ����:   �� BasicMcPolicy
+  λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[9,23] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[9,69] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[10,54] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[42,30] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[51,26] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[69,39] �Ҳ�������
+  ����:   �� GameEngine
+  λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[88,77] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[89,85] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[13,22] �����HandEvaluator������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[15,24] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[20,25] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[21,24] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[24,34] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[25,35] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[26,25] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[27,24] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[28,39] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[29,60] �Ҳ�������
+  ����:   ���� HandEvaluator
+  λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[INFO] 32 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.141 s
+[INFO] Finished at: 2026-10-18T10:45:37+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project holdem: Compilation failure: Compilation failure: 
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[3,37] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: ����� com.course.holdem.game.engine
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[8,33] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[10,12] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[86,33] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[92,35] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[10,26] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[10,59] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[11,27] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[15,44] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[17,26] �Ҳ�������
+[ERROR]   ����:   �� BasicMcPolicy
+[ERROR]   λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[28,26] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[28,59] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[29,27] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/bot/BasicMcPolicyTest.java:[32,32] �Ҳ�������
+[ERROR]   ����:   �� BasicMcPolicy
+[ERROR]   λ��: �� com.course.holdem.bot.BasicMcPolicyTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[9,23] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[9,69] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[10,54] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[42,30] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[51,26] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[69,39] �Ҳ�������
+[ERROR]   ����:   �� GameEngine
+[ERROR]   λ��: �� com.course.holdem.game.engine.GameEngineTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[88,77] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/GameEngineTest.java:[89,85] �����GameEngine������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[13,22] �����HandEvaluator������
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[15,24] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[20,25] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[21,24] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[24,34] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[25,35] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[26,25] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[27,24] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[28,39] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] /E:/����/�˹����ܿγ����/backend/src/test/java/com/course/holdem/game/engine/HandEvaluatorTest.java:[29,60] �Ҳ�������
+[ERROR]   ����:   ���� HandEvaluator
+[ERROR]   λ��: �� com.course.holdem.game.engine.HandEvaluatorTest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

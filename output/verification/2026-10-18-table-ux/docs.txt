@@ -1,0 +1,12 @@
+{
+  "http_operations": 23,
+  "client_commands": 8,
+  "server_events": 8,
+  "shared_models": 89,
+  "frontend_pages": 9,
+  "frontend_features": 13,
+  "fixtures": 225,
+  "negative_fixtures": 33,
+  "issues": [],
+  "scope": "documentation subset validation; no running application tested"
+}

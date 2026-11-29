@@ -1,0 +1,8 @@
+{
+  "dealsPerConfig": 500,
+  "configs": [
+    {"samples": 100, "hands": 1000, "mcNetChips": 22110, "wins": 477, "losses": 481, "ties": 42, "decisions": 3991, "avgDecisionMs": 2.579, "p95DecisionMs": 2.845, "maxDecisionMs": 21.806, "avgSamples": 100.0, "fallbacks": 0},
+    {"samples": 300, "hands": 1000, "mcNetChips": 22560, "wins": 479, "losses": 479, "ties": 42, "decisions": 4000, "avgDecisionMs": 7.232, "p95DecisionMs": 7.988, "maxDecisionMs": 9.412, "avgSamples": 300.0, "fallbacks": 0},
+    {"samples": 1000, "hands": 1000, "mcNetChips": 22160, "wins": 479, "losses": 479, "ties": 42, "decisions": 4000, "avgDecisionMs": 23.448, "p95DecisionMs": 25.563, "maxDecisionMs": 28.142, "avgSamples": 1000.0, "fallbacks": 0}
+  ]
+}

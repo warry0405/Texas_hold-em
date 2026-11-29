@@ -1,0 +1,51 @@
+
+> river-local-demo@0.1.0 test:unit
+> vitest run src/game/presentation.test.ts
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+ ❯ src/game/presentation.test.ts (7 tests | 1 failed) 10ms
+   ❯ Action target and receiver-specific hand review (7)
+     × preserves the settled participant names when a same-hand snapshot releases a seat 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/game/presentation.test.ts > Action target and receiver-specific hand review > preserves the settled participant names when a same-hand snapshot releases a seat
+AssertionError: expected [ { seat: +0, nickname: '甲' } ] to deeply equal [ { seat: +0, nickname: '甲' }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "nickname": "甲",
+      "seat": 0,
+    },
+-   {
+-     "nickname": "乙",
+-     "seat": 1,
+-   },
+  ]
+
+ ❯ src/game/presentation.test.ts:110:35
+    108|     departed.seats = [departed.seats[0]!, null]
+    109|     const updated = captureReview(review, departed)
+    110|     expect(updated?.participants).toEqual(participants)
+       |                                   ^
+    111|     expect(resultHeading(updated!.result, updated!.participants)).toBe…
+    112|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  11:21:14
+   Duration  211ms (transform 42%, import 35%, tests 14%, worker 8%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice

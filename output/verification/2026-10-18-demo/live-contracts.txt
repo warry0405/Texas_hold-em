@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "counts": {
+    "http": 47,
+    "ws": 59
+  },
+  "events": [
+    "COMMAND_ACK",
+    "CONNECTION_READY",
+    "ROOM_LEFT",
+    "ROOM_SNAPSHOT"
+  ],
+  "phases": [
+    "HAND_RESULT",
+    "IN_HAND",
+    "MATCH_RESULT",
+    "WAITING_PLAYERS",
+    "WAITING_READY"
+  ],
+  "scenarios": [
+    "two independent real sessions",
+    "all-in showdown",
+    "restricted-card projections",
+    "bot decisions and settlement",
+    "terminal leave",
+    "chip conservation"
+  ],
+  "scope": "live LOCAL_DEMO, capacity 2, no database/performance claim; no private frames saved"
+}

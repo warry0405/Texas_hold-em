@@ -1,0 +1,563 @@
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+failed to load config from E:\桌面\人工智能课程设计\frontend\vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at Object.spawn (node:child_process:753:9)
+    at ensureServiceIsRunning (E:\桌面\人工智能课程设计\frontend\node_modules\esbuild\lib\main.js:2272:29)
+    at build (E:\桌面\人工智能课程设计\frontend\node_modules\esbuild\lib\main.js:2170:26)
+    at bundleConfigFile (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vite/dist/node/chunks/config.js:36066:23)
+    at bundleAndLoadConfigFile (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vite/dist/node/chunks/config.js:36053:24)
+    at loadConfigFromFile (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vite/dist/node/chunks/config.js:36022:179)
+    at resolveConfig (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vite/dist/node/chunks/config.js:35671:28)
+    at resolveConfig (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vitest/dist/chunks/index.1TqnEahn.js:9269:31)
+    at createVitest (file:///E:/%E6%A1%8C%E9%9D%A2/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1/frontend/node_modules/vitest/dist/chunks/cli-api.De07GUeT.js:13392:23) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'spawn'
+}
+
+
+
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+ ❯ src/game/state.test.ts (5 tests | 5 failed) 19ms
+   ❯ Server-authoritative action and room boundaries (5)
+     × sends raiseTo only for BET/RAISE and preserves accumulated target 5ms
+     × rejects fractional, under-minimum, over-maximum and unavailable actions 4ms
+     × does not let a delayed HTTP snapshot overwrite newer WS state 4ms
+     × stops reconnecting a connection replaced with close 4001 3ms
+     × ignores old leave receipts and ACK after rejoining the same room 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/game/state.test.ts > Server-authoritative action and room boundaries > sends raiseTo only for BET/RAISE and preserves accumulated target
+Error: Not implemented
+ ❯ actionPayload src/game/state.ts:2:129
+      1| import type { ActionType, GAME_ACTIONCommand, LegalActions } from '../…
+      2| export function actionPayload(_type: ActionType, _legal: LegalActions,…
+       |                                                                                                                                 ^
+      3| export function acceptVersion(_current: number | undefined, _incoming:…
+      4| export function connectionAfterClose(_code: number): { status: string;…
+ ❯ src/game/state.test.ts:8:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/game/state.test.ts > Server-authoritative action and room boundaries > rejects fractional, under-minimum, over-maximum and unavailable actions
+Error: Not implemented
+ ❯ actionPayload src/game/state.ts:2:129
+      1| import type { ActionType, GAME_ACTIONCommand, LegalActions } from '../…
+      2| export function actionPayload(_type: ActionType, _legal: LegalActions,…
+       |                                                                                                                                 ^
+      3| export function acceptVersion(_current: number | undefined, _incoming:…
+      4| export function connectionAfterClose(_code: number): { status: string;…
+ ❯ src/game/state.test.ts:15:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/game/state.test.ts > Server-authoritative action and room boundaries > does not let a delayed HTTP snapshot overwrite newer WS state
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/game/state.test.ts:20:33
+     18|   it('does not let a delayed HTTP snapshot overwrite newer WS state', …
+     19|     expect(acceptVersion(9, 8)).toBe(false)
+     20|     expect(acceptVersion(9, 9)).toBe(true)
+       |                                 ^
+     21|     expect(acceptVersion(9, 10)).toBe(true)
+     22|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/game/state.test.ts > Server-authoritative action and room boundaries > stops reconnecting a connection replaced with close 4001
+AssertionError: expected { status: '', reconnect: false } to deeply equal { Object (status, reconnect) }
+
+- Expected
++ Received
+
+  {
+    "reconnect": false,
+-   "status": "REPLACED",
++   "status": "",
+  }
+
+ ❯ src/game/state.test.ts:24:40
+     22|   })
+     23|   it('stops reconnecting a connection replaced with close 4001', () =>…
+     24|     expect(connectionAfterClose(4001)).toEqual({ status: 'REPLACED', r…
+       |                                        ^
+     25|     expect(connectionAfterClose(4003)).toEqual({ status: 'SESSION_EXPI…
+     26|     expect(connectionAfterClose(1006)).toEqual({ status: 'RECONNECTING…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/game/state.test.ts > Server-authoritative action and room boundaries > ignores old leave receipts and ACK after rejoining the same room
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/game/state.test.ts:32:54
+     30|     const first = context.enter('room')
+     31|     context.request('leave-old')
+     32|     expect(context.finishLeave('room', 'leave-old')).toBe(true)
+       |                                                      ^
+     33|     expect(context.matches('room', first)).toBe(false)
+     34|     const second = context.enter('room')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  10:51:54
+   Duration  413ms (transform 41%, import 38%, tests 13%, worker 7%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:52:18
+   Duration  221ms (import 44%, transform 38%, worker 9%, tests 8%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 typecheck
+> vue-tsc --noEmit
+
+src/api/httpClient.ts(1,15): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoCapabilities'.
+src/api/httpClient.ts(1,33): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoSession'.
+src/api/httpClient.ts(1,46): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoSessionRequest'.
+src/api/httpClient.ts(1,66): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoCreateRoomRequest'.
+src/api/httpClient.ts(1,89): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'JoinRoomRequest'.
+src/api/httpClient.ts(1,106): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'RoomJoinedData'.
+src/App.vue(34,96): error TS2345: Argument of type 'number' is not assignable to parameter of type 'never'.
+src/App.vue(95,611): error TS2345: Argument of type 'number' is not assignable to parameter of type 'never'.
+src/App.vue(105,460): error TS2345: Argument of type 'number' is not assignable to parameter of type 'never'.
+src/App.vue(122,304): error TS2345: Argument of type 'number' is not assignable to parameter of type 'never'.
+src/game/state.ts(1,27): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'GAME_ACTIONCommand'.
+src/game/state.ts(3,29): error TS2345: Argument of type 'ActionType' is not assignable to parameter of type 'never'.
+  Type '"FOLD"' is not assignable to type 'never'.
+src/stores/roomStore.ts(2,27): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'ClientMessage'.
+src/stores/roomStore.ts(2,42): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoCapabilities'.
+src/stores/roomStore.ts(2,60): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'DemoSession'.
+src/ws/gameSocket.ts(1,15): error TS2305: Module '"../contracts/generated/contracts"' has no exported member 'ClientMessage'.
+src/ws/messageValidation.ts(17,3): error TS2322: Type 'boolean | Promise<unknown>' is not assignable to type 'boolean'.
+  Type 'Promise<unknown>' is not assignable to type 'boolean'.
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  10:53:13
+   Duration  490ms (import 74%, transform 18%, tests 5%, worker 3%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.33 kB
+dist/assets/index-Cxq9SY3p.css   22.09 kB │ gzip:  6.20 kB
+dist/assets/index-DucA8xb1.js   304.41 kB │ gzip: 93.06 kB
+✓ built in 1.05s
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+
+> river-local-demo@0.1.0 typecheck
+> vue-tsc --noEmit
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  10:55:46
+   Duration  594ms (import 71%, transform 22%, tests 4%, worker 3%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:  0.33 kB
+dist/assets/index-D_EU0uZq.css   22.10 kB │ gzip:  6.20 kB
+dist/assets/index-COharjFt.js   304.45 kB │ gzip: 93.08 kB
+✓ built in 1.28s
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:  0.37 kB
+dist/assets/index-D_EU0uZq.css   22.10 kB │ gzip:  6.20 kB
+dist/assets/index-COharjFt.js   304.45 kB │ gzip: 93.08 kB
+✓ built in 1.07s
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+ ❯ src/stores/roomStore.test.ts (2 tests | 2 failed) 6018ms
+   ❯ Unknown leave receipt after reload (2)
+     × keeps the snapshot until HTTP confirms membership ended, then releases it 1013ms
+     × preserves a newer room binding when an old receipt is replayed 5003ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/stores/roomStore.test.ts > Unknown leave receipt after reload > keeps the snapshot until HTTP confirms membership ended, then releases it
+AssertionError: expected { …(41) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "actionDeadlineAt": null,
+  "actionLogStartSeq": 1,
+  "actionLogTruncated": false,
+  "actions": [],
+  "actorSeat": 1,
+  "bigBlindSeat": 1,
+  "board": [],
+  "botThinkingSeats": [],
+  "buttonSeat": 0,
+  "canStartMatch": false,
+  "cashOutTotal": 0,
+  "currentBet": 20,
+  "handId": "102",
+  "handNo": 1,
+  "hostSeat": 0,
+  "lastFullRaiseSize": 20,
+  "leaveAfterHandSeats": [
+    0,
+  ],
+  "legalActions": {
+    "callCost": 0,
+    "maxRaiseTo": null,
+    "minBetTo": null,
+    "minRaiseTo": null,
+    "types": [],
+  },
+  "matchId": "101",
+  "matchInitialTotal": 2000,
+  "matchResult": null,
+  "mode": "HUMAN_VS_HUMAN",
+  "name": "河岸牌桌",
+  "nextHandAt": null,
+  "pendingPersistence": null,
+  "phase": "IN_HAND",
+  "potTotal": 30,
+  "reconnectDeadlineAt": null,
+  "result": null,
+  "roomCode": "012345",
+  "roomId": "a0000000-0000-4000-8000-000000000001",
+  "seats": [
+    null,
+    null,
+  ],
+  "selfSeat": 0,
+  "serverTime": "2026-10-18T02:00:00.000Z",
+  "smallBlindSeat": 0,
+  "startMinPlayers": 2,
+  "stateVersion": 7,
+  "street": "PREFLOP",
+  "surrenderSeats": [],
+  "tableCapacity": 2,
+  "turnId": "a0000000-0000-4000-8000-000000000003",
+}
+
+ ❯ src/stores/roomStore.test.ts:66:54
+     64|     expect(store.room.value?.roomId).toBe(roomA)
+     65|     confirm?.(identity(null))
+     66|     await vi.waitFor(() => expect(store?.room.value).toBeNull())
+       |                                                      ^
+     67|     expect(store.session.value?.currentRoomId).toBeNull()
+     68|     expect(store.connection.value).toBe('OFFLINE')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/stores/roomStore.test.ts > Unknown leave receipt after reload > preserves a newer room binding when an old receipt is replayed
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/stores/roomStore.test.ts:70:3
+     68|     expect(store.connection.value).toBe('OFFLINE')
+     69|   })
+     70|   it('preserves a newer room binding when an old receipt is replayed',…
+       |   ^
+     71|     boundary.getSession.mockResolvedValue(identity(roomB))
+     72|     boundary.snapshot.mockResolvedValue(snapshot(roomB))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 8 passed (10)
+   Start at  10:59:12
+   Duration  6.40s (tests 92%, import 6%, transform 2%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+ ❯ src/stores/roomStore.test.ts (2 tests | 1 failed) 1027ms
+   ❯ Unknown leave receipt after reload (2)
+     × keeps the snapshot until HTTP confirms membership ended, then releases it 1020ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/stores/roomStore.test.ts > Unknown leave receipt after reload > keeps the snapshot until HTTP confirms membership ended, then releases it
+AssertionError: expected { …(41) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "actionDeadlineAt": null,
+  "actionLogStartSeq": 1,
+  "actionLogTruncated": false,
+  "actions": [],
+  "actorSeat": 1,
+  "bigBlindSeat": 1,
+  "board": [],
+  "botThinkingSeats": [],
+  "buttonSeat": 0,
+  "canStartMatch": false,
+  "cashOutTotal": 0,
+  "currentBet": 20,
+  "handId": "102",
+  "handNo": 1,
+  "hostSeat": 0,
+  "lastFullRaiseSize": 20,
+  "leaveAfterHandSeats": [
+    0,
+  ],
+  "legalActions": {
+    "callCost": 0,
+    "maxRaiseTo": null,
+    "minBetTo": null,
+    "minRaiseTo": null,
+    "types": [],
+  },
+  "matchId": "101",
+  "matchInitialTotal": 2000,
+  "matchResult": null,
+  "mode": "HUMAN_VS_HUMAN",
+  "name": "河岸牌桌",
+  "nextHandAt": null,
+  "pendingPersistence": null,
+  "phase": "IN_HAND",
+  "potTotal": 30,
+  "reconnectDeadlineAt": null,
+  "result": null,
+  "roomCode": "012345",
+  "roomId": "a0000000-0000-4000-8000-000000000001",
+  "seats": [
+    null,
+    null,
+  ],
+  "selfSeat": 0,
+  "serverTime": "2026-10-18T02:00:00.000Z",
+  "smallBlindSeat": 0,
+  "startMinPlayers": 2,
+  "stateVersion": 7,
+  "street": "PREFLOP",
+  "surrenderSeats": [],
+  "tableCapacity": 2,
+  "turnId": "a0000000-0000-4000-8000-000000000003",
+}
+
+ ❯ src/stores/roomStore.test.ts:66:54
+     64|     expect(store.room.value?.roomId).toBe(roomA)
+     65|     confirm?.(identity(null))
+     66|     await vi.waitFor(() => expect(store?.room.value).toBeNull())
+       |                                                      ^
+     67|     expect(store.session.value?.currentRoomId).toBeNull()
+     68|     expect(store.connection.value).toBe('OFFLINE')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 9 passed (10)
+   Start at  10:59:28
+   Duration  1.49s (tests 62%, import 28%, transform 9%, worker 1%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 typecheck
+> vue-tsc --noEmit
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  11:00:00
+   Duration  584ms (import 58%, transform 23%, tests 16%, worker 3%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:  0.37 kB
+dist/assets/index-D_EU0uZq.css   22.10 kB │ gzip:  6.20 kB
+dist/assets/index-DWCVnX0I.js   304.51 kB │ gzip: 93.11 kB
+✓ built in 1.37s
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice

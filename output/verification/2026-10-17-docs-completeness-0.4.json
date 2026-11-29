@@ -1,0 +1,228 @@
+{
+  "document_version": "0.4",
+  "verified_at_utc": "2026-10-17T07:18:07.906558+00:00",
+  "scope": "full development specification and contracts, not business implementation",
+  "all_commands_exit_zero": true,
+  "subset_validation": {
+    "http_operations": 23,
+    "client_commands": 8,
+    "server_events": 8,
+    "shared_models": 89,
+    "frontend_pages": 9,
+    "frontend_features": 13,
+    "fixtures": 225,
+    "negative_fixtures": 33,
+    "issues": [],
+    "scope": "documentation subset validation; no running application tested"
+  },
+  "standard_validation": {
+    "official_openapi_structure_schema": "https://spec.openapis.org/oas/3.1/schema/2025-09-15",
+    "official_schema_sha256": "d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed",
+    "jsonschema_version": "4.26.0",
+    "referencing_version": "0.37.0",
+    "fixtures": 225,
+    "null_tag_negative_detected": true,
+    "issues": [],
+    "scope": "official OAS structure + Draft 2020-12 schemas/fixtures + project semantics; no application tested; not openapi-spec-validator"
+  },
+  "regression_tests": {
+    "count": 17,
+    "exit_code": 0,
+    "new_red_phase_observed": true,
+    "new_regressions": [
+      "schema-constrained requests missing 400",
+      "missing matchmaking correlation header",
+      "unknown/unmapped UI contracts",
+      "duplicate UI routes",
+      "missing feature completion criteria",
+      "missing MatchSummary endReason"
+    ]
+  },
+  "coverage": {
+    "routes": [
+      "/login",
+      "/register",
+      "/lobby",
+      "/rooms/:roomId",
+      "/profile",
+      "/decks",
+      "/history",
+      "/history/:matchId",
+      "/rules"
+    ],
+    "features": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13"
+    ],
+    "interfaces": {
+      "http": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23"
+      ],
+      "clientCommands": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "serverEvents": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ]
+    }
+  },
+  "independent_review": {
+    "scope": "read-only documentation/contract review",
+    "original_findings_addressed": [
+      "new-match reset",
+      "matchmaking cancel semantics",
+      "HTTP/WS session expiry",
+      "stable list ordering",
+      "missing HTTP400 branches",
+      "bot independent deadline",
+      "leave after surrender"
+    ],
+    "final_findings_addressed": [
+      "history whole-match endReason",
+      "4001 replacement reconnect loop"
+    ],
+    "business_runtime_reviewed": false
+  },
+  "application_created": false,
+  "product_dependencies_installed": false,
+  "database_changed": false,
+  "business_manifests_found": [],
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "scripts/generate_contract_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "docs\\contracts\\字段字典.md\ndocs\\07-接口追踪矩阵.md\ndocs\\14-功能页面接口覆盖表.md\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "scripts/validate_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"http_operations\": 23,\n  \"client_commands\": 8,\n  \"server_events\": 8,\n  \"shared_models\": 89,\n  \"frontend_pages\": 9,\n  \"frontend_features\": 13,\n  \"fixtures\": 225,\n  \"negative_fixtures\": 33,\n  \"issues\": [],\n  \"scope\": \"documentation subset validation; no running application tested\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_route_is_reported (test_delivery_map.DeliveryMapTests.test_duplicate_route_is_reported) ... ok\ntest_interface_without_any_page_is_reported (test_delivery_map.DeliveryMapTests.test_interface_without_any_page_is_reported) ... ok\ntest_required_feature_without_completion_criteria_is_reported (test_delivery_map.DeliveryMapTests.test_required_feature_without_completion_criteria_is_reported) ... ok\ntest_unknown_interface_is_not_silently_accepted (test_delivery_map.DeliveryMapTests.test_unknown_interface_is_not_silently_accepted) ... ok\ntest_absent_or_forbidden_room_can_reject_without_disclosing_version (test_validate_docs.ContractRegressionTests.test_absent_or_forbidden_room_can_reject_without_disclosing_version) ... ok\ntest_accepted_ack_requires_real_version (test_validate_docs.ContractRegressionTests.test_accepted_ack_requires_real_version) ... ok\ntest_action_log_gap_is_detected (test_validate_docs.ContractRegressionTests.test_action_log_gap_is_detected) ... ok\ntest_active_match_history_explicitly_exposes_null_end_reason (test_validate_docs.ContractRegressionTests.test_active_match_history_explicitly_exposes_null_end_reason) ... ok\ntest_cancel_matchmaking_requires_a_correlatable_idempotency_header (test_validate_docs.ContractRegressionTests.test_cancel_matchmaking_requires_a_correlatable_idempotency_header) ... ok\ntest_live_action_log_cannot_reuse_turn_id (test_validate_docs.ContractRegressionTests.test_live_action_log_cannot_reuse_turn_id) ... ok\ntest_multi_bot_history_cannot_join_on_turn_alone (test_validate_docs.ContractRegressionTests.test_multi_bot_history_cannot_join_on_turn_alone) ... ok\ntest_null_openapi_tag_is_detected (test_validate_docs.ContractRegressionTests.test_null_openapi_tag_is_detected) ... ok\ntest_pending_phase_requires_an_operation (test_validate_docs.ContractRegressionTests.test_pending_phase_requires_an_operation) ... ok\ntest_retry_can_address_a_start_operation_without_hand_id (test_validate_docs.ContractRegressionTests.test_retry_can_address_a_start_operation_without_hand_id) ... ok\ntest_room_left_can_be_replayed_after_room_deletion (test_validate_docs.ContractRegressionTests.test_room_left_can_be_replayed_after_room_deletion) ... ok\ntest_schema_constrained_http_input_requires_a_400_response (test_validate_docs.ContractRegressionTests.test_schema_constrained_http_input_requires_a_400_response) ... ok\ntest_timeout_cannot_call_or_pay_chips (test_validate_docs.ContractRegressionTests.test_timeout_cannot_call_or_pay_chips) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.121s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/validate_standard_contracts.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"official_openapi_structure_schema\": \"https://spec.openapis.org/oas/3.1/schema/2025-09-15\",\n  \"official_schema_sha256\": \"d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed\",\n  \"jsonschema_version\": \"4.26.0\",\n  \"referencing_version\": \"0.37.0\",\n  \"fixtures\": 225,\n  \"null_tag_negative_detected\": true,\n  \"issues\": [],\n  \"scope\": \"official OAS structure + Draft 2020-12 schemas/fixtures + project semantics; no application tested; not openapi-spec-validator\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "README.md": "73f34a7ac0a0c068cf6643e67de775c6d6c0f41740134e93fc9f613e75a884af",
+    "AGENTS.md": "a9f27311563f71da3cf9e0a5e17dc57575f16ecbb0e6abf714408a01c4e16b7d",
+    "docs/01-需求与验收.md": "39d49fbdf170c3503373ae47e83be20a020390f9dc26645aa944bec7bddf8115",
+    "docs/02-游戏规则与电脑策略.md": "3621ec7c6a3700035e484af78d181c8c15a4599fee160a888ef8f0da09819a9c",
+    "docs/03-架构与数据设计.md": "6a9d90098e7b5d0d9f2a89188d8cc6ad3304d240a9d62b8bad476a1aa9361191",
+    "docs/04-HTTP与WebSocket协议.md": "36d6f7a24c21211f952ddaf3fb817ea38c993eab2b8ecd36c2a8ef02b72a6744",
+    "docs/05-页面与交互.md": "b447bb2f39c90420721e42df03edb2e97a1e43b730b9ba7fd4d1dd8194b785c4",
+    "docs/06-测试与交付.md": "a63cf97e11f11d67749b811e5ea98281c8416467fbd9ce2a12422d953939e5e8",
+    "docs/07-接口追踪矩阵.md": "47cebda1b03b45a096af5e28941e36c9b8b91bf655e1865335db45a1da1384bf",
+    "docs/08-开发规范.md": "42bd8cbfd6b9d21613e1ef4eceaffd0f9f0c5c4f4ae5b89924327ea8e418ba2d",
+    "docs/09-多人桌扩展设计.md": "ed6111c9daf88dd253eb321bd1b05ce2f65598d8f8affd857512e5e878e8b425",
+    "docs/10-开发前检查与待办.md": "ee2dfe130f510d15d16a6003ff96001f09a5903c570bb81cacd53b9dca3b2c76",
+    "docs/11-保存恢复与离房流程.md": "63b1981c60a9dbb8c681e3df0cc601af42d5d7eeead592f08cc0d4a631d0e037",
+    "docs/12-完整功能与前后端实现规格.md": "079891e9fc4bcaaf9d708a7bab649433a33f3b47b73ef682cfd782ffb7da11fe",
+    "docs/13-前端页面与交互详细规格.md": "3fb1957f03ad9e59296367c342487ca02c13cd332014f83e1dd8f4a8e8a209da",
+    "docs/14-功能页面接口覆盖表.md": "a5de283c610851b98aadfea2f0167b2cf927e1c6767b4a3434dba9958f2fa5fb",
+    "docs/contracts/examples.json": "1a75472bfbde06fed66f6ce64408b2782ae941f92a8b1f18c85b85641214de4d",
+    "docs/contracts/frontend-map.json": "bc766fc6b8bfe30b3a043de240eebd076028b3fa4fb7765d50bb44e7575bbf2c",
+    "docs/contracts/models.schema.json": "ce3bd6cfbf7920a8d1cc6f38bf53999ad5e9e45a9216570ae4f17515d4200ee0",
+    "docs/contracts/openapi.json": "a26553e76e68be577ba5bfeca2ff7f355e4c4b151a7f5a8f717744acc84f48e1",
+    "docs/contracts/README.md": "498ccbf70873cf3af879dd61c93d101c713b07a70e3bfb41574d43c92fa7c318",
+    "docs/contracts/traceability.json": "ad4ab0593f1c8e0874d4f4816037877de63356b9996775d33c219018a572f68b",
+    "docs/contracts/websocket.schema.json": "41911c7b847d6b04d912001b14975afd914cc626070450db9a2ba85fbdf0e3ef",
+    "docs/contracts/字段字典.md": "15b1170616e664c717c94d52d86bf7adcd419c62ebf824bda56aad85d3e8af92",
+    "docs/superpowers/specs/2026-10-17-holdem-design.md": "680474f6aee2d7ce825b0299d6ed277e2a8045f78d0de4ac2b357ebcdbd5f3b9",
+    "scripts/generate_contract_docs.py": "926fa658642a3902bcb8588cda9698995ff1c3f230b526ace9440990fe3f964a",
+    "scripts/test_delivery_map.py": "afdd0e2bf1c5d022b8d2f5eaeaa521633a56b84a291153099b9b60239c586c61",
+    "scripts/test_validate_docs.py": "0fe8db37a8aec12d9dc7b8cc6ba11e1d72bacbd43d528a20e318cc067cc9f2a9",
+    "scripts/validate_docs.py": "ce5564b78dc5a4554e60dff28c0044827c10ecfc3c860f80dd1f81b43a471f34",
+    "scripts/validate_standard_contracts.py": "2e0a0492a671db3c8cbed508c03da50431ff1e261b5fac1b08bd85a9d83dc484",
+    "scripts/vendor/openapi-3.1-2025-09-15.schema.json": "d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed",
+    "scripts/vendor/README.md": "e87d69656079051bdb161150ea124259b9c19e8ffef1e383a45cbb5f845f2b87"
+  },
+  "remaining_execution_gates": [
+    "User review/explicit start of implementation",
+    "Per-file implementation plan",
+    "Actual dependency patch/lockfile and generator compatibility checks",
+    "MySQL server version/test DB/permissions and real build validation",
+    "Real Java/Vue/DB/browser/game/AI/performance tests"
+  ],
+  "limitations": [
+    "Official OAS structure schema plus separate Draft 2020-12 checks, not openapi-spec-validator",
+    "UI mappings and synthetic fixtures do not demonstrate complete game functionality or implemented pages",
+    "Course acceptance/deadline/contribution facts still require external confirmation"
+  ]
+}

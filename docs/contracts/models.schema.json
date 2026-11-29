@@ -1,0 +1,3236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "共享模型 文档0.4",
+  "$defs": {
+    "DbId": {
+      "type": "string",
+      "minLength": 0,
+      "description": "数据库ID：十进制字符串",
+      "pattern": "^[1-9][0-9]{0,18}$",
+      "examples": [
+        "101"
+      ]
+    },
+    "Uuid": {
+      "type": "string",
+      "minLength": 0,
+      "description": "UUID字符串",
+      "format": "uuid",
+      "examples": [
+        "a0000000-0000-4000-8000-000000000001"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "minLength": 0,
+      "description": "UTC时间，ISO8601，毫秒和Z",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "examples": [
+        "2026-10-17T04:00:00.000Z"
+      ]
+    },
+    "Seat": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "description": "真实座位索引；小于房间tableCapacity；不等于视觉位置"
+    },
+    "Chips": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9000,
+      "description": "整数筹码，首版及9座阶段总额最多9000"
+    },
+    "Version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "安全整数版本号，单调递增"
+    },
+    "Card": {
+      "type": "string",
+      "minLength": 0,
+      "description": "点数+花色，如As、Td",
+      "pattern": "^[2-9TJQKA][cdhs]$",
+      "examples": [
+        "As"
+      ]
+    },
+    "CardOrder": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Card"
+      },
+      "minItems": 52,
+      "maxItems": 52,
+      "description": "完整52张牌排列",
+      "uniqueItems": true
+    },
+    "AvatarId": {
+      "type": "string",
+      "enum": [
+        "avatar-01",
+        "avatar-02",
+        "avatar-03",
+        "avatar-04",
+        "avatar-05",
+        "avatar-06",
+        "avatar-07",
+        "avatar-08"
+      ],
+      "description": "内置头像编号"
+    },
+    "TableCapacity": {
+      "type": "integer",
+      "enum": [
+        2,
+        6,
+        8,
+        9
+      ],
+      "description": "协议支持的容量值；实际启用容量由capabilities决定"
+    },
+    "Mode": {
+      "type": "string",
+      "enum": [
+        "HUMAN_VS_HUMAN",
+        "HUMAN_VS_BOT"
+      ],
+      "description": "真人联机或人机模式"
+    },
+    "Phase": {
+      "type": "string",
+      "enum": [
+        "WAITING_PLAYERS",
+        "WAITING_READY",
+        "IN_HAND",
+        "HAND_RESULT",
+        "WAITING_RECONNECT",
+        "MATCH_RESULT",
+        "PERSISTENCE_PENDING"
+      ],
+      "description": "房间阶段"
+    },
+    "MatchStatus": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "COMPLETED",
+        "FORFEITED",
+        "ABORTED"
+      ],
+      "description": "比赛持久化状态"
+    },
+    "HandStatus": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "COMPLETED",
+        "ABORTED"
+      ],
+      "description": "手牌持久化状态"
+    },
+    "ActionType": {
+      "type": "string",
+      "enum": [
+        "FOLD",
+        "CHECK",
+        "CALL",
+        "BET",
+        "RAISE",
+        "ALL_IN"
+      ],
+      "description": "游戏动作"
+    },
+    "Source": {
+      "type": "string",
+      "enum": [
+        "HUMAN",
+        "BOT",
+        "TIMEOUT",
+        "SURRENDER_AUTO"
+      ],
+      "description": "动作来源"
+    },
+    "Street": {
+      "type": "string",
+      "enum": [
+        "PREFLOP",
+        "FLOP",
+        "TURN",
+        "RIVER",
+        "SHOWDOWN"
+      ],
+      "description": "手牌阶段"
+    },
+    "Visibility": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "PRIVATE"
+      ],
+      "description": "房间可见性"
+    },
+    "EndReason": {
+      "type": "string",
+      "enum": [
+        "SHOWDOWN",
+        "FOLD",
+        "BUST",
+        "SURRENDER",
+        "DISCONNECT",
+        "ALL_LEFT",
+        "SERVER_RESTART"
+      ],
+      "description": "结束原因；具体允许值受手/场状态限制"
+    },
+    "ErrorCode": {
+      "type": "string",
+      "enum": [
+        "VALIDATION_ERROR",
+        "UNAUTHENTICATED",
+        "CSRF_INVALID",
+        "FORBIDDEN",
+        "USERNAME_EXISTS",
+        "INVALID_CREDENTIALS",
+        "ROOM_NOT_FOUND",
+        "ROOM_FULL",
+        "ALREADY_IN_ROOM",
+        "MATCH_STARTED",
+        "NOT_HOST",
+        "NOT_READY",
+        "CAPACITY_NOT_ENABLED",
+        "NOT_YOUR_TURN",
+        "TURN_EXPIRED",
+        "STALE_VERSION",
+        "HAND_MISMATCH",
+        "ILLEGAL_ACTION",
+        "INVALID_RAISE",
+        "REQUEST_ID_CONFLICT",
+        "DECK_INVALID",
+        "VERSION_CONFLICT",
+        "RESOURCE_NOT_FOUND",
+        "TEMPLATE_LIMIT",
+        "MATCH_END_PENDING",
+        "PERSISTENCE_UNAVAILABLE",
+        "RATE_LIMITED",
+        "MESSAGE_TOO_LARGE",
+        "INVALID_MESSAGE",
+        "INTERNAL_ERROR",
+        "PERSISTENCE_OPERATION_MISMATCH"
+      ],
+      "description": "稳定业务错误码，message只用于展示"
+    },
+    "Empty": {
+      "type": "object",
+      "description": "严格空对象",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "description": "HTTP失败响应",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "中文提示"
+        },
+        "data": {
+          "type": "null"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "追踪标识"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "CsrfData": {
+      "type": "object",
+      "description": "CSRF令牌",
+      "properties": {
+        "headerName": {
+          "const": "X-CSRF-TOKEN",
+          "description": "修改类请求的HTTP头名"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "临时CSRF令牌"
+        }
+      },
+      "required": [
+        "headerName",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "RegisterRequest": {
+      "type": "object",
+      "description": "注册输入",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "description": "用户名",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "examples": [
+            "student_a"
+          ]
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "description": "密码；另校验UTF8最多72字节",
+          "writeOnly": true,
+          "examples": [
+            "DemoPass17"
+          ]
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        }
+      },
+      "required": [
+        "username",
+        "password",
+        "nickname",
+        "avatarId"
+      ],
+      "additionalProperties": false
+    },
+    "LoginRequest": {
+      "type": "object",
+      "description": "登录输入",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "description": "用户名",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "examples": [
+            "student_a"
+          ]
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "description": "密码；另校验UTF8最多72字节",
+          "writeOnly": true,
+          "examples": [
+            "DemoPass17"
+          ]
+        }
+      },
+      "required": [
+        "username",
+        "password"
+      ],
+      "additionalProperties": false
+    },
+    "ProfileUpdateRequest": {
+      "type": "object",
+      "description": "资料更新，不允许积分字段",
+      "properties": {
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        }
+      },
+      "required": [
+        "nickname",
+        "avatarId"
+      ],
+      "additionalProperties": false
+    },
+    "UserIdData": {
+      "type": "object",
+      "description": "新建用户标识",
+      "properties": {
+        "userId": {
+          "$ref": "#/$defs/DbId"
+        }
+      },
+      "required": [
+        "userId"
+      ],
+      "additionalProperties": false
+    },
+    "ProfileData": {
+      "type": "object",
+      "description": "基本用户资料",
+      "properties": {
+        "userId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        }
+      },
+      "required": [
+        "userId",
+        "nickname",
+        "avatarId"
+      ],
+      "additionalProperties": false
+    },
+    "ModeStats": {
+      "type": "object",
+      "description": "单模式战绩",
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "played": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "计入的完整/认输场数"
+        },
+        "wins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "胜场"
+        },
+        "losses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "负场"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000000000,
+          "description": "该模式积分"
+        }
+      },
+      "required": [
+        "mode",
+        "played",
+        "wins",
+        "losses",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "MeData": {
+      "type": "object",
+      "description": "当前账户与房间",
+      "properties": {
+        "userId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "description": "用户名",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "examples": [
+            "student_a"
+          ]
+        },
+        "statsByMode": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ModeStats"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "两种模式各一项"
+        },
+        "currentRoomId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "userId",
+        "nickname",
+        "avatarId",
+        "username",
+        "statsByMode",
+        "currentRoomId"
+      ],
+      "additionalProperties": false
+    },
+    "CreateRoomRequest": {
+      "type": "object",
+      "description": "创建房间；首版仅开放容量2",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "房间名",
+          "examples": [
+            "练习桌"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "deckTemplateId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        }
+      },
+      "required": [
+        "name",
+        "mode",
+        "visibility",
+        "deckTemplateId",
+        "tableCapacity"
+      ],
+      "additionalProperties": false
+    },
+    "JoinRoomRequest": {
+      "type": "object",
+      "description": "通过房间号加入",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 0,
+          "description": "6位房间号",
+          "pattern": "^[0-9]{6}$",
+          "examples": [
+            "012345"
+          ]
+        }
+      },
+      "required": [
+        "roomCode"
+      ],
+      "additionalProperties": false
+    },
+    "MatchmakingRequest": {
+      "type": "object",
+      "description": "按容量匹配真人房",
+      "properties": {
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        }
+      },
+      "required": [
+        "tableCapacity"
+      ],
+      "additionalProperties": false
+    },
+    "RoomJoinedData": {
+      "type": "object",
+      "description": "加入房间后的定位信息",
+      "properties": {
+        "roomId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 0,
+          "description": "6位房间号",
+          "pattern": "^[0-9]{6}$",
+          "examples": [
+            "012345"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        }
+      },
+      "required": [
+        "roomId",
+        "roomCode",
+        "mode",
+        "tableCapacity",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "RoomListItem": {
+      "type": "object",
+      "description": "大厅公开空位房",
+      "properties": {
+        "roomId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 0,
+          "description": "6位房间号",
+          "pattern": "^[0-9]{6}$",
+          "examples": [
+            "012345"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "房间名",
+          "examples": [
+            "练习桌"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        },
+        "seatsTaken": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9,
+          "description": "已占座数量"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        }
+      },
+      "required": [
+        "roomId",
+        "roomCode",
+        "name",
+        "mode",
+        "tableCapacity",
+        "seatsTaken",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "DeckCreateRequest": {
+      "type": "object",
+      "description": "创建个人完整牌组模板",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "模板名称"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "模板说明"
+        },
+        "cardOrder": {
+          "$ref": "#/$defs/CardOrder"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "cardOrder"
+      ],
+      "additionalProperties": false
+    },
+    "DeckUpdateRequest": {
+      "type": "object",
+      "description": "按版本更新模板",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "模板名称"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "模板说明"
+        },
+        "cardOrder": {
+          "$ref": "#/$defs/CardOrder"
+        },
+        "expectedVersion": {
+          "$ref": "#/$defs/Version"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "cardOrder",
+        "expectedVersion"
+      ],
+      "additionalProperties": false
+    },
+    "DeckSavedData": {
+      "type": "object",
+      "description": "模板保存结果",
+      "properties": {
+        "deckTemplateId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        }
+      },
+      "required": [
+        "deckTemplateId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "DeckSummary": {
+      "type": "object",
+      "description": "模板摘要",
+      "properties": {
+        "deckTemplateId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "模板名称"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "模板说明"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "isSystem": {
+          "type": "boolean",
+          "description": "系统模板是否只读"
+        },
+        "cardCount": {
+          "const": 52
+        }
+      },
+      "required": [
+        "deckTemplateId",
+        "name",
+        "description",
+        "version",
+        "isSystem",
+        "cardCount"
+      ],
+      "additionalProperties": false
+    },
+    "DeckDetail": {
+      "type": "object",
+      "description": "完整模板",
+      "properties": {
+        "deckTemplateId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "模板名称"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "模板说明"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "isSystem": {
+          "type": "boolean",
+          "description": "系统模板是否只读"
+        },
+        "cardCount": {
+          "const": 52
+        },
+        "cardOrder": {
+          "$ref": "#/$defs/CardOrder"
+        }
+      },
+      "required": [
+        "deckTemplateId",
+        "name",
+        "description",
+        "version",
+        "isSystem",
+        "cardCount",
+        "cardOrder"
+      ],
+      "additionalProperties": false
+    },
+    "ParticipantSummary": {
+      "type": "object",
+      "description": "参与者身份快照",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "participantType": {
+          "type": "string",
+          "enum": [
+            "HUMAN",
+            "BOT"
+          ],
+          "description": "参与者类型"
+        },
+        "userId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        }
+      },
+      "required": [
+        "seat",
+        "participantType",
+        "userId",
+        "nickname",
+        "avatarId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "participantType": {
+                "const": "BOT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "userId": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "userId": {
+                "$ref": "#/$defs/DbId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SeatView": {
+      "type": "object",
+      "description": "按接收者脱敏的座位",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "participantType": {
+          "type": "string",
+          "enum": [
+            "HUMAN",
+            "BOT"
+          ],
+          "description": "参与者类型"
+        },
+        "userId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "昵称，去首尾空白、拒绝控制字符",
+          "examples": [
+            "玩家甲"
+          ]
+        },
+        "avatarId": {
+          "$ref": "#/$defs/AvatarId"
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "inHand": {
+          "type": "boolean",
+          "description": "是否参与当前手"
+        },
+        "participantStatus": {
+          "type": "string",
+          "enum": [
+            "WAITING",
+            "ACTIVE",
+            "ELIMINATED",
+            "SURRENDERED"
+          ],
+          "description": "参与者状态"
+        },
+        "stack": {
+          "$ref": "#/$defs/Chips"
+        },
+        "streetBet": {
+          "$ref": "#/$defs/Chips"
+        },
+        "totalContribution": {
+          "$ref": "#/$defs/Chips"
+        },
+        "folded": {
+          "type": "boolean"
+        },
+        "allIn": {
+          "type": "boolean"
+        },
+        "holeCards": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Card"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "允许本人或已公开时显示的两张底牌",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "participantType",
+        "userId",
+        "nickname",
+        "avatarId",
+        "connected",
+        "ready",
+        "inHand",
+        "participantStatus",
+        "stack",
+        "streetBet",
+        "totalContribution",
+        "folded",
+        "allIn",
+        "holeCards"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "participantType": {
+                "const": "BOT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "userId": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "userId": {
+                "$ref": "#/$defs/DbId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LegalActions": {
+      "type": "object",
+      "description": "仅当前用户合法动作",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionType"
+          },
+          "minItems": 0,
+          "maxItems": 6,
+          "description": "可选动作",
+          "uniqueItems": true
+        },
+        "callCost": {
+          "$ref": "#/$defs/Chips"
+        },
+        "minBetTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Chips"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minRaiseTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Chips"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxRaiseTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Chips"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "types",
+        "callCost",
+        "minBetTo",
+        "minRaiseTo",
+        "maxRaiseTo"
+      ],
+      "additionalProperties": false
+    },
+    "RevealedHole": {
+      "type": "object",
+      "description": "已公开底牌",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Card"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "两张公开底牌",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "seat",
+        "cards"
+      ],
+      "additionalProperties": false
+    },
+    "PotAward": {
+      "type": "object",
+      "description": "某池的单座奖励",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "amount": {
+          "$ref": "#/$defs/Chips"
+        }
+      },
+      "required": [
+        "seat",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "PotResult": {
+      "type": "object",
+      "description": "一个已结算池",
+      "properties": {
+        "potIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "description": "池顺序，从0开始"
+        },
+        "capContribution": {
+          "$ref": "#/$defs/Chips"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9000,
+          "description": "已结算池金额，必须大于0"
+        },
+        "eligibleSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 1,
+          "maxItems": 9,
+          "description": "有资格争夺该池的座位",
+          "uniqueItems": true
+        },
+        "winnerSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 1,
+          "maxItems": 9,
+          "description": "该池赢家，可能多人",
+          "uniqueItems": true
+        },
+        "awards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PotAward"
+          },
+          "minItems": 1,
+          "maxItems": 9,
+          "description": "各赢家奖励"
+        }
+      },
+      "required": [
+        "potIndex",
+        "capContribution",
+        "amount",
+        "eligibleSeats",
+        "winnerSeats",
+        "awards"
+      ],
+      "additionalProperties": false
+    },
+    "SeatResult": {
+      "type": "object",
+      "description": "单座本手筹码变化",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "startStack": {
+          "$ref": "#/$defs/Chips"
+        },
+        "grossContribution": {
+          "$ref": "#/$defs/Chips"
+        },
+        "returned": {
+          "$ref": "#/$defs/Chips"
+        },
+        "awarded": {
+          "$ref": "#/$defs/Chips"
+        },
+        "netChange": {
+          "type": "integer",
+          "minimum": -9000,
+          "maximum": 9000,
+          "description": "净变化，可负"
+        },
+        "endStack": {
+          "$ref": "#/$defs/Chips"
+        },
+        "handCategory": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "牌型等级，未公开则null"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bestFive": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Card"
+              },
+              "minItems": 5,
+              "maxItems": 5,
+              "description": "允许公开的最佳五张",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "startStack",
+        "grossContribution",
+        "returned",
+        "awarded",
+        "netChange",
+        "endStack",
+        "handCategory",
+        "bestFive"
+      ],
+      "additionalProperties": false
+    },
+    "HandResult": {
+      "type": "object",
+      "description": "本手完整结算",
+      "properties": {
+        "handId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "handNo": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "description": "本场手序号"
+        },
+        "endReason": {
+          "$ref": "#/$defs/EndReason"
+        },
+        "board": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Card"
+          },
+          "minItems": 0,
+          "maxItems": 5,
+          "description": "已发公共牌",
+          "uniqueItems": true
+        },
+        "revealedHoles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RevealedHole"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "实际公开的底牌"
+        },
+        "pots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PotResult"
+          },
+          "minItems": 1,
+          "maxItems": 9,
+          "description": "独立池结算"
+        },
+        "seatResults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SeatResult"
+          },
+          "minItems": 2,
+          "maxItems": 9,
+          "description": "开手参与者结果"
+        }
+      },
+      "required": [
+        "handId",
+        "handNo",
+        "endReason",
+        "board",
+        "revealedHoles",
+        "pots",
+        "seatResults"
+      ],
+      "additionalProperties": false
+    },
+    "Standing": {
+      "type": "object",
+      "description": "整场参与者结果",
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "finishRank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9,
+              "description": "名次，未决/中止可空"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pointsDelta": {
+          "type": "integer",
+          "enum": [
+            0,
+            3
+          ]
+        },
+        "currentStack": {
+          "$ref": "#/$defs/Chips"
+        },
+        "cashOutStack": {
+          "$ref": "#/$defs/Chips"
+        }
+      },
+      "required": [
+        "seat",
+        "finishRank",
+        "pointsDelta",
+        "currentStack",
+        "cashOutStack"
+      ],
+      "additionalProperties": false
+    },
+    "MatchResult": {
+      "type": "object",
+      "description": "整场结果",
+      "properties": {
+        "matchId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "status": {
+          "$ref": "#/$defs/MatchStatus"
+        },
+        "endReason": {
+          "$ref": "#/$defs/EndReason"
+        },
+        "winnerSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "整场赢家，中止为空",
+          "uniqueItems": true
+        },
+        "standings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Standing"
+          },
+          "minItems": 2,
+          "maxItems": 9,
+          "description": "全部开场参与者"
+        }
+      },
+      "required": [
+        "matchId",
+        "status",
+        "endReason",
+        "winnerSeats",
+        "standings"
+      ],
+      "additionalProperties": false
+    },
+    "RoomSnapshot": {
+      "type": "object",
+      "description": "本人完整房间快照；包含已预留的多人集合结构",
+      "properties": {
+        "roomId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 0,
+          "description": "6位房间号",
+          "pattern": "^[0-9]{6}$",
+          "examples": [
+            "012345"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "房间名",
+          "examples": [
+            "练习桌"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        },
+        "startMinPlayers": {
+          "const": 2
+        },
+        "hostSeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Seat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canStartMatch": {
+          "type": "boolean"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "stateVersion": {
+          "$ref": "#/$defs/Version"
+        },
+        "serverTime": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "matchId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handNo": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000,
+              "description": "场内手序"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matchInitialTotal": {
+          "$ref": "#/$defs/Chips"
+        },
+        "cashOutTotal": {
+          "$ref": "#/$defs/Chips"
+        },
+        "selfSeat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SeatView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 9,
+          "description": "长度等于tableCapacity；索引即seat，空位null"
+        },
+        "street": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Street"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "buttonSeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Seat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "smallBlindSeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Seat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bigBlindSeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Seat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actorSeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Seat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turnId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actionDeadlineAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextHandAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reconnectDeadlineAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "board": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Card"
+          },
+          "minItems": 0,
+          "maxItems": 5,
+          "description": "已公开公共牌",
+          "uniqueItems": true
+        },
+        "potTotal": {
+          "$ref": "#/$defs/Chips"
+        },
+        "currentBet": {
+          "$ref": "#/$defs/Chips"
+        },
+        "lastFullRaiseSize": {
+          "$ref": "#/$defs/Chips"
+        },
+        "legalActions": {
+          "$ref": "#/$defs/LegalActions"
+        },
+        "surrenderSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "认输申请者；双人至多一项",
+          "uniqueItems": true
+        },
+        "leaveAfterHandSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "手后离开者",
+          "uniqueItems": true
+        },
+        "botThinkingSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "正在计算的电脑座位",
+          "uniqueItems": true
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HandResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matchResult": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MatchResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionView"
+          },
+          "maxItems": 200,
+          "description": "当前手最近200条公开动作，按seq升序；换手清空，结果阶段保留"
+        },
+        "actionLogStartSeq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "所带首条seq；空列表为1"
+        },
+        "actionLogTruncated": {
+          "type": "boolean",
+          "description": "起始seq大于1时为true；当前手较早记录未带入快照"
+        },
+        "pendingPersistence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PendingPersistence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "roomId",
+        "roomCode",
+        "name",
+        "mode",
+        "tableCapacity",
+        "startMinPlayers",
+        "hostSeat",
+        "canStartMatch",
+        "phase",
+        "stateVersion",
+        "serverTime",
+        "matchId",
+        "handId",
+        "handNo",
+        "matchInitialTotal",
+        "cashOutTotal",
+        "selfSeat",
+        "seats",
+        "street",
+        "buttonSeat",
+        "smallBlindSeat",
+        "bigBlindSeat",
+        "actorSeat",
+        "turnId",
+        "actionDeadlineAt",
+        "nextHandAt",
+        "reconnectDeadlineAt",
+        "board",
+        "potTotal",
+        "currentBet",
+        "lastFullRaiseSize",
+        "legalActions",
+        "surrenderSeats",
+        "leaveAfterHandSeats",
+        "botThinkingSeats",
+        "result",
+        "matchResult",
+        "actions",
+        "actionLogStartSeq",
+        "actionLogTruncated",
+        "pendingPersistence"
+      ],
+      "additionalProperties": false
+    },
+    "BotDecisionView": {
+      "type": "object",
+      "description": "已保存电脑决策摘要",
+      "properties": {
+        "turnId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "botProfile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "算法版本"
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "description": "已完成样本数"
+        },
+        "equityEstimate": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "computeMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000,
+          "description": "计算耗时毫秒"
+        },
+        "fallbackReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "INSUFFICIENT_SAMPLES",
+                "TIME_BUDGET",
+                "QUEUE_FULL",
+                "DEADLINE_EXCEEDED"
+              ],
+              "description": "降级原因"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chosenAction": {
+          "$ref": "#/$defs/ActionType"
+        }
+      },
+      "required": [
+        "turnId",
+        "seat",
+        "botProfile",
+        "sampleCount",
+        "equityEstimate",
+        "computeMs",
+        "fallbackReason",
+        "chosenAction"
+      ],
+      "additionalProperties": false
+    },
+    "ActionView": {
+      "type": "object",
+      "description": "当前手公开动作；seq从1递增，turnId关联来源决策，不记录盲注和私有牌",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "手内序号"
+        },
+        "seat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "street": {
+          "$ref": "#/$defs/Street"
+        },
+        "actionType": {
+          "$ref": "#/$defs/ActionType"
+        },
+        "raiseTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Chips"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chipsPaid": {
+          "$ref": "#/$defs/Chips"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "turnId": {
+          "$ref": "#/$defs/Uuid"
+        }
+      },
+      "required": [
+        "seq",
+        "seat",
+        "street",
+        "actionType",
+        "raiseTo",
+        "chipsPaid",
+        "source",
+        "createdAt",
+        "turnId"
+      ],
+      "additionalProperties": false
+    },
+    "HandSummary": {
+      "type": "object",
+      "description": "历史手摘要",
+      "properties": {
+        "handId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "handNo": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "description": "手序号"
+        },
+        "status": {
+          "$ref": "#/$defs/HandStatus"
+        },
+        "endReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EndReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "handId",
+        "handNo",
+        "status",
+        "endReason",
+        "startedAt",
+        "endedAt"
+      ],
+      "additionalProperties": false
+    },
+    "MatchSummary": {
+      "type": "object",
+      "description": "当前账户视角的比赛摘要",
+      "properties": {
+        "matchId": {
+          "$ref": "#/$defs/DbId"
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "tableCapacity": {
+          "$ref": "#/$defs/TableCapacity"
+        },
+        "status": {
+          "$ref": "#/$defs/MatchStatus"
+        },
+        "selfSeat": {
+          "$ref": "#/$defs/Seat"
+        },
+        "opponents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParticipantSummary"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "其他开场参与者"
+        },
+        "winnerSeats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seat"
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "description": "赢家，中止/未结束为空",
+          "uniqueItems": true
+        },
+        "pointsDelta": {
+          "type": "integer",
+          "enum": [
+            0,
+            3
+          ]
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EndReason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "game_match.end_reason；ACTIVE为null，终态明确返回，禁止从最后一手原因推断"
+        }
+      },
+      "required": [
+        "matchId",
+        "mode",
+        "tableCapacity",
+        "status",
+        "selfSeat",
+        "opponents",
+        "winnerSeats",
+        "pointsDelta",
+        "startedAt",
+        "endedAt",
+        "endReason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ACTIVE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endReason": {
+                "type": "null"
+              },
+              "endedAt": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endReason": {
+                "enum": [
+                  "BUST"
+                ]
+              },
+              "endedAt": {
+                "$ref": "#/$defs/Timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FORFEITED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endReason": {
+                "enum": [
+                  "SURRENDER",
+                  "DISCONNECT"
+                ]
+              },
+              "endedAt": {
+                "$ref": "#/$defs/Timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ABORTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endReason": {
+                "enum": [
+                  "ALL_LEFT",
+                  "DISCONNECT",
+                  "SERVER_RESTART"
+                ]
+              },
+              "endedAt": {
+                "$ref": "#/$defs/Timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MatchDetail": {
+      "type": "object",
+      "description": "比赛详情",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/MatchSummary"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParticipantSummary"
+          },
+          "minItems": 2,
+          "maxItems": 9,
+          "description": "开场参与者"
+        },
+        "hands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HandSummary"
+          },
+          "minItems": 0,
+          "maxItems": 100000,
+          "description": "本场各手"
+        }
+      },
+      "required": [
+        "summary",
+        "participants",
+        "hands"
+      ],
+      "additionalProperties": false
+    },
+    "HandDetail": {
+      "type": "object",
+      "description": "手详情；未公开底牌不会额外返回",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/HandSummary"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HandResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionView"
+          },
+          "minItems": 0,
+          "maxItems": 100000,
+          "description": "已保存公开动作"
+        },
+        "botDecisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BotDecisionView"
+          },
+          "minItems": 0,
+          "maxItems": 100000,
+          "description": "本手电脑决策"
+        }
+      },
+      "required": [
+        "summary",
+        "result",
+        "actions",
+        "botDecisions"
+      ],
+      "additionalProperties": false
+    },
+    "RuleSection": {
+      "type": "object",
+      "description": "规则章节",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "章节ID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "标题"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "文本正文"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "RulesData": {
+      "type": "object",
+      "description": "可展示规则",
+      "properties": {
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "规则版本"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleSection"
+          },
+          "minItems": 1,
+          "maxItems": 30,
+          "description": "规则章节"
+        }
+      },
+      "required": [
+        "ruleVersion",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "Capabilities": {
+      "type": "object",
+      "description": "实际启用能力，不能将规划容量当作已支持",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "supportedTableCapacities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TableCapacity"
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "description": "已启用容量，首版[2]",
+          "uniqueItems": true
+        },
+        "supportedModes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mode"
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "description": "已启用模式",
+          "uniqueItems": true
+        },
+        "startMinPlayers": {
+          "const": 2
+        },
+        "enabledCommands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "READY_MATCH",
+              "START_MATCH",
+              "GAME_ACTION",
+              "MATCH_SURRENDER",
+              "LEAVE_ROOM",
+              "PERSISTENCE_RETRY",
+              "SNAPSHOT_REQUEST",
+              "PING"
+            ],
+            "description": "客户端命令"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "已启用命令",
+          "uniqueItems": true
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "当前规则版本"
+        },
+        "botProfiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "已启用电脑算法"
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "description": "电脑算法"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "supportedTableCapacities",
+        "supportedModes",
+        "startMinPlayers",
+        "enabledCommands",
+        "ruleVersion",
+        "botProfiles"
+      ],
+      "additionalProperties": false
+    },
+    "HealthData": {
+      "type": "object",
+      "description": "不含敏感配置的健康摘要",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "UP",
+            "DOWN"
+          ],
+          "description": "健康状态"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "应用版本"
+        }
+      },
+      "required": [
+        "status",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "RoomPage": {
+      "type": "object",
+      "description": "分页RoomListItem",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoomListItem"
+          },
+          "minItems": 0,
+          "maxItems": 100,
+          "description": "当前页条目"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "页码"
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "每页数"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "总条目数"
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "pageSize",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "DeckPage": {
+      "type": "object",
+      "description": "分页DeckSummary",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeckSummary"
+          },
+          "minItems": 0,
+          "maxItems": 100,
+          "description": "当前页条目"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "页码"
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "每页数"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "总条目数"
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "pageSize",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "MatchPage": {
+      "type": "object",
+      "description": "分页MatchSummary",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MatchSummary"
+          },
+          "minItems": 0,
+          "maxItems": 100,
+          "description": "当前页条目"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "页码"
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "每页数"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "总条目数"
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "pageSize",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "GetCsrfResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getCsrf",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/CsrfData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "RegisterResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：register",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/UserIdData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "LoginResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：login",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/ProfileData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "LogoutResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：logout",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/Empty"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetMeResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getMe",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/MeData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "UpdateMeResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：updateMe",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/ProfileData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "ListRoomsResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：listRooms",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RoomPage"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "CreateRoomResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：createRoom",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RoomJoinedData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "JoinRoomResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：joinRoom",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RoomJoinedData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetRoomSnapshotResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getRoomSnapshot",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RoomSnapshot"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "StartMatchmakingResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：startMatchmaking",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RoomJoinedData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "CancelMatchmakingResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：cancelMatchmaking",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/Empty"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "ListDeckTemplatesResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：listDeckTemplates",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/DeckPage"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "CreateDeckTemplateResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：createDeckTemplate",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/DeckSavedData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetDeckTemplateResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getDeckTemplate",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/DeckDetail"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "UpdateDeckTemplateResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：updateDeckTemplate",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/DeckSavedData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "DeleteDeckTemplateResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：deleteDeckTemplate",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/Empty"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "ListMatchesResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：listMatches",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/MatchPage"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetMatchResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getMatch",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/MatchDetail"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetHandResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getHand",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/HandDetail"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetRulesResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getRules",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/RulesData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetHealthResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getHealth",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/HealthData"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "GetCapabilitiesResponse": {
+      "type": "object",
+      "description": "HTTP成功响应：getCapabilities",
+      "properties": {
+        "code": {
+          "const": "OK"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "data": {
+          "$ref": "#/$defs/Capabilities"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "PersistenceKind": {
+      "type": "string",
+      "enum": [
+        "START_MATCH",
+        "START_HAND",
+        "SETTLE_HAND",
+        "END_MATCH"
+      ]
+    },
+    "PendingPersistence": {
+      "type": "object",
+      "description": "一个房间至多一项保存操作；目标只引用已提交ID，不展示候选牌局或隐藏牌",
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "kind": {
+          "$ref": "#/$defs/PersistenceKind"
+        },
+        "targetMatchId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetHandId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DbId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "automaticRetriesRemaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "nextRetryAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastError": {
+          "anyOf": [
+            {
+              "const": "PERSISTENCE_UNAVAILABLE"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inFlight": {
+          "type": "boolean",
+          "description": "写入或确认提交结果期间为true；此时禁止再发人工重试"
+        }
+      },
+      "required": [
+        "operationId",
+        "kind",
+        "targetMatchId",
+        "targetHandId",
+        "attemptCount",
+        "automaticRetriesRemaining",
+        "nextRetryAt",
+        "lastError",
+        "inFlight"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

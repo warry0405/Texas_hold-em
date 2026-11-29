@@ -1,0 +1,5 @@
+deals per config: 500 (each deal played twice, seats swapped)
+samples	hands	net	wins	losses	ties	avgMs	p95Ms	maxMs	avgSamples	fallbacks
+100	1000	22110	477	481	42	2.58	2.85	21.81	100.0	0
+300	1000	22560	479	479	42	7.23	7.99	9.41	300.0	0
+1000	1000	22160	479	479	42	23.45	25.56	28.14	1000.0	0

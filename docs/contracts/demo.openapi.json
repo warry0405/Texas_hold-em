@@ -1,0 +1,570 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Holdem LOCAL_DEMO API",
+    "version": "0.1.0",
+    "description": "Standalone local demo namespace; complete product /api/v1 remains unimplemented."
+  },
+  "servers": [
+    {
+      "url": "/api/demo/v1"
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "demoCapabilities",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "demo.schema.json#/$defs/DemoCapabilitiesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/session": {
+      "post": {
+        "operationId": "demoSession",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "demo.schema.json#/$defs/DemoSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "demo.schema.json#/$defs/DemoSessionRequest"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "demoGetSession",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [
+          {
+            "demoSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "demo.schema.json#/$defs/DemoSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rooms": {
+      "post": {
+        "operationId": "demoCreateRoom",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [
+          {
+            "demoSession": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/CreateRoomResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "demo.schema.json#/$defs/DemoCreateRoomRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rooms/join": {
+      "post": {
+        "operationId": "demoJoinRoom",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [
+          {
+            "demoSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/JoinRoomResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/JoinRoomRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rooms/{roomId}": {
+      "get": {
+        "operationId": "demoRoomSnapshot",
+        "tags": [
+          "local-demo"
+        ],
+        "description": "LOCAL_DEMO only; no account/database claims",
+        "security": [
+          {
+            "demoSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetRoomSnapshotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "失败（按code处理）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "demoSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      }
+    }
+  }
+}

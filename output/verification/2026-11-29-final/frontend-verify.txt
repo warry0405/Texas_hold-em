@@ -1,0 +1,43 @@
+﻿== contracts:check ==
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+== typecheck ==
+
+> river-local-demo@0.1.0 typecheck
+> vue-tsc --noEmit
+
+== test:unit ==
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/Texas_hold'em/frontend
+
+ ✓ src/game/presentation.test.ts (7 tests) 5ms
+ ✓ src/game/state.test.ts (5 tests) 5ms
+ ✓ src/stores/roomStore.test.ts (5 tests) 72ms
+ ✓ src/ws/messageValidation.test.ts (3 tests) 14ms
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  19:31:56
+   Duration  324ms (import 62%, tests 24%, transform 10%, worker 5%)
+
+== build ==
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 50 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:  0.36 kB
+dist/assets/index-DdeXrSUL.css   36.38 kB │ gzip:  9.37 kB
+dist/assets/index-DQCwO2MO.js   134.42 kB │ gzip: 50.30 kB
+✓ built in 684ms

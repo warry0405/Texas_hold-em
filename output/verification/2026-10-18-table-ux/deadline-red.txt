@@ -1,0 +1,37 @@
+
+> river-local-demo@0.1.0 test:unit
+> vitest run src/stores/roomStore.test.ts
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+ ❯ src/stores/roomStore.test.ts (4 tests | 1 failed) 109ms
+   × disables an actor action when the server deadline passes, without declaring a result 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/stores/roomStore.test.ts > disables an actor action when the server deadline passes, without declaring a result
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/stores/roomStore.test.ts:119:30
+    117|   expect(store.canAct.value).toBe(true)
+    118|   await vi.advanceTimersByTimeAsync(1000)
+    119|   expect(store.canAct.value).toBe(false)
+       |                              ^
+    120|   expect(store.room.value?.phase).toBe('IN_HAND')
+    121|   expect(store.room.value?.result).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:15:46
+   Duration  397ms (tests 42%, import 39%, transform 17%, worker 2%)
+

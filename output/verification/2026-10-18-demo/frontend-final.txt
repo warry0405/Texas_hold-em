@@ -1,0 +1,50 @@
+
+> river-local-demo@0.1.0 contracts:check
+> node scripts/generate-contracts.mjs --check
+
+Generated contracts match source schemas.
+
+> river-local-demo@0.1.0 typecheck
+> vue-tsc --noEmit
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  11:04:05
+   Duration  425ms (import 66%, tests 23%, transform 7%, worker 4%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice
+
+> river-local-demo@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:  0.37 kB
+dist/assets/index-D_EU0uZq.css   22.10 kB │ gzip:  6.20 kB
+dist/assets/index-DWCVnX0I.js   304.51 kB │ gzip: 93.11 kB
+✓ built in 988ms
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice

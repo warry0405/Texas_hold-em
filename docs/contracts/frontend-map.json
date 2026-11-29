@@ -1,0 +1,627 @@
+{
+  "documentVersion": "0.4",
+  "implementationStatus": "PLANNED",
+  "scope": "V1双人；所有前后端文件/方法/测试仅为计划，不代表已实现",
+  "pages": [
+    {
+      "id": "P00",
+      "route": null,
+      "component": "AppShell",
+      "frontendFile": "frontend/src/layouts/AppShell.vue",
+      "requirements": [
+        "F01",
+        "F02",
+        "F03",
+        "F10",
+        "F11",
+        "F13"
+      ],
+      "http": [
+        "H01",
+        "H04",
+        "H05",
+        "H22",
+        "H23",
+        "H10"
+      ],
+      "clientCommands": [
+        "W07",
+        "W08"
+      ],
+      "serverEvents": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI00",
+        "UI10",
+        "UI11",
+        "UI13"
+      ]
+    },
+    {
+      "id": "P01",
+      "route": "/login",
+      "component": "LoginPage",
+      "frontendFile": "frontend/src/views/LoginPage.vue",
+      "requirements": [
+        "F01"
+      ],
+      "http": [
+        "H01",
+        "H03",
+        "H05"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI01"
+      ]
+    },
+    {
+      "id": "P02",
+      "route": "/register",
+      "component": "RegisterPage",
+      "frontendFile": "frontend/src/views/RegisterPage.vue",
+      "requirements": [
+        "F01"
+      ],
+      "http": [
+        "H01",
+        "H02"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI01"
+      ]
+    },
+    {
+      "id": "P03",
+      "route": "/lobby",
+      "component": "LobbyPage",
+      "frontendFile": "frontend/src/views/LobbyPage.vue",
+      "requirements": [
+        "F02",
+        "F03",
+        "F04",
+        "F07",
+        "F12",
+        "F13"
+      ],
+      "http": [
+        "H05",
+        "H07",
+        "H08",
+        "H09",
+        "H11",
+        "H12",
+        "H13",
+        "H23"
+      ],
+      "clientCommands": [],
+      "serverEvents": [
+        "E08"
+      ],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI03",
+        "UI04",
+        "UI12",
+        "UI13"
+      ]
+    },
+    {
+      "id": "P04",
+      "route": "/rooms/:roomId",
+      "component": "RoomPage",
+      "frontendFile": "frontend/src/views/RoomPage.vue",
+      "requirements": [
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F08",
+        "F10",
+        "F11",
+        "F12",
+        "F13"
+      ],
+      "http": [
+        "H05",
+        "H10",
+        "H21",
+        "H12"
+      ],
+      "clientCommands": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "serverEvents": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI03",
+        "UI04",
+        "UI05",
+        "UI06",
+        "UI10",
+        "UI11",
+        "UI12",
+        "UI13"
+      ]
+    },
+    {
+      "id": "P05",
+      "route": "/profile",
+      "component": "ProfilePage",
+      "frontendFile": "frontend/src/views/ProfilePage.vue",
+      "requirements": [
+        "F02"
+      ],
+      "http": [
+        "H05",
+        "H06"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI02"
+      ]
+    },
+    {
+      "id": "P06",
+      "route": "/decks",
+      "component": "DecksPage",
+      "frontendFile": "frontend/src/views/DecksPage.vue",
+      "requirements": [
+        "F07",
+        "F13"
+      ],
+      "http": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI07",
+        "UI13"
+      ]
+    },
+    {
+      "id": "P07",
+      "route": "/history",
+      "component": "HistoryPage",
+      "frontendFile": "frontend/src/views/HistoryPage.vue",
+      "requirements": [
+        "F09"
+      ],
+      "http": [
+        "H18"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI09"
+      ]
+    },
+    {
+      "id": "P08",
+      "route": "/history/:matchId",
+      "component": "MatchHistoryPage",
+      "frontendFile": "frontend/src/views/MatchHistoryPage.vue",
+      "requirements": [
+        "F06",
+        "F09",
+        "F12",
+        "F13"
+      ],
+      "http": [
+        "H19",
+        "H20"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI06",
+        "UI09",
+        "UI12",
+        "UI13"
+      ]
+    },
+    {
+      "id": "P09",
+      "route": "/rules",
+      "component": "RulesPage",
+      "frontendFile": "frontend/src/views/RulesPage.vue",
+      "requirements": [
+        "F08"
+      ],
+      "http": [
+        "H21"
+      ],
+      "clientCommands": [],
+      "serverEvents": [],
+      "states": [
+        "LOADING",
+        "READY",
+        "EMPTY",
+        "ERROR",
+        "UNAUTHENTICATED"
+      ],
+      "tests": [
+        "UI08"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "pages": [
+        "P00",
+        "P01",
+        "P02"
+      ],
+      "backendModules": [
+        "auth",
+        "config"
+      ],
+      "frontendModules": [
+        "authStore",
+        "httpClient"
+      ],
+      "tests": [
+        "UI01",
+        "S01"
+      ],
+      "completion": "注册后登录、刷新身份、CSRF轮换与退出失效均可实测；不保存明文密码。"
+    },
+    {
+      "id": "F02",
+      "pages": [
+        "P00",
+        "P03",
+        "P05"
+      ],
+      "backendModules": [
+        "profile",
+        "history"
+      ],
+      "frontendModules": [
+        "profileStore",
+        "ProfilePage"
+      ],
+      "tests": [
+        "UI02",
+        "C_H05",
+        "C_H06"
+      ],
+      "completion": "只编辑昵称/头像；分模式战绩由完成/认输比赛真实聚合，中止不计分。"
+    },
+    {
+      "id": "F03",
+      "pages": [
+        "P00",
+        "P03",
+        "P04"
+      ],
+      "backendModules": [
+        "lobby",
+        "room"
+      ],
+      "frontendModules": [
+        "lobbyStore",
+        "roomStore"
+      ],
+      "tests": [
+        "UI03",
+        "S03"
+      ],
+      "completion": "创建/输入房间号加入/公开列表/离房闭环；容量能力检查、满房并发和本人唯一座位正确。"
+    },
+    {
+      "id": "F04",
+      "pages": [
+        "P03",
+        "P04"
+      ],
+      "backendModules": [
+        "lobby",
+        "room"
+      ],
+      "frontendModules": [
+        "lobbyStore",
+        "httpClient"
+      ],
+      "tests": [
+        "UI04",
+        "C_H11",
+        "C_H12"
+      ],
+      "completion": "按容量原子加入最早公开等待房或创建；取消匹配带幂等头，不能取消手动房或进行中比赛。"
+    },
+    {
+      "id": "F05",
+      "pages": [
+        "P04"
+      ],
+      "backendModules": [
+        "room",
+        "persistence"
+      ],
+      "frontendModules": [
+        "roomStore",
+        "WaitingPanel"
+      ],
+      "tests": [
+        "UI05",
+        "C_W01",
+        "C_W02"
+      ],
+      "completion": "准备与房主开始分离；重新准备清旧场，开场/首手提交后才显示新手牌。"
+    },
+    {
+      "id": "F06",
+      "pages": [
+        "P04",
+        "P08"
+      ],
+      "backendModules": [
+        "game.engine",
+        "game.model",
+        "game.view"
+      ],
+      "frontendModules": [
+        "ActionPanel",
+        "TableBoard",
+        "ResultPanel"
+      ],
+      "tests": [
+        "UI06",
+        "G01-G15"
+      ],
+      "completion": "双人四轮、六动作、全下/退回/平局/下一手/整场结束全部有规则测试和双模式联调。"
+    },
+    {
+      "id": "F07",
+      "pages": [
+        "P03",
+        "P06"
+      ],
+      "backendModules": [
+        "deck",
+        "persistence"
+      ],
+      "frontendModules": [
+        "deckStore",
+        "DeckEditor"
+      ],
+      "tests": [
+        "UI07",
+        "S11"
+      ],
+      "completion": "系统模板可复制不可改；个人模板完整CRUD、52张校验、版本冲突、房间快照不随编辑变化。"
+    },
+    {
+      "id": "F08",
+      "pages": [
+        "P04",
+        "P09"
+      ],
+      "backendModules": [
+        "common",
+        "config"
+      ],
+      "frontendModules": [
+        "RulesPage",
+        "RulesDrawer"
+      ],
+      "tests": [
+        "UI08",
+        "C_H21"
+      ],
+      "completion": "公开规则页及桌内规则抽屉共用服务端章节，覆盖牌型、raiseTo、退出/重启与当前启用容量。"
+    },
+    {
+      "id": "F09",
+      "pages": [
+        "P07",
+        "P08"
+      ],
+      "backendModules": [
+        "history",
+        "persistence"
+      ],
+      "frontendModules": [
+        "historyStore",
+        "MatchHistoryPage"
+      ],
+      "tests": [
+        "UI09",
+        "S02"
+      ],
+      "completion": "本人列表分页筛选、比赛详情、按需手详情/动作/电脑分析闭环；他人权限和中止缺失说明正确。"
+    },
+    {
+      "id": "F10",
+      "pages": [
+        "P00",
+        "P04"
+      ],
+      "backendModules": [
+        "room",
+        "game.engine",
+        "persistence"
+      ],
+      "frontendModules": [
+        "roomStore",
+        "ConfirmDialog"
+      ],
+      "tests": [
+        "UI10",
+        "G14",
+        "C_E08"
+      ],
+      "completion": "弃牌只结束手；认输按整场政策；认输后离开只升级离房意图，保存后终态可重放。"
+    },
+    {
+      "id": "F11",
+      "pages": [
+        "P00",
+        "P04"
+      ],
+      "backendModules": [
+        "auth",
+        "room",
+        "config"
+      ],
+      "frontendModules": [
+        "gameSocket",
+        "roomStore"
+      ],
+      "tests": [
+        "UI11",
+        "S05",
+        "S07",
+        "S13"
+      ],
+      "completion": "心跳/会话两时钟、连接替换、按版本恢复、服务端超时、手间60s和重载身份恢复均实测。"
+    },
+    {
+      "id": "F12",
+      "pages": [
+        "P03",
+        "P04",
+        "P08"
+      ],
+      "backendModules": [
+        "bot",
+        "game.view",
+        "room"
+      ],
+      "frontendModules": [
+        "BotThinking",
+        "HistoryBotAnalysis"
+      ],
+      "tests": [
+        "UI12",
+        "B01-B08"
+      ],
+      "completion": "受限观察、300样本策略、独立1500ms总截止降级、旧结果丢弃、历史记录与对比实验均可验证。"
+    },
+    {
+      "id": "F13",
+      "pages": [
+        "P00",
+        "P03",
+        "P04",
+        "P06",
+        "P08"
+      ],
+      "backendModules": [
+        "room",
+        "persistence",
+        "common"
+      ],
+      "frontendModules": [
+        "httpClient",
+        "gameSocket",
+        "ErrorPanel"
+      ],
+      "tests": [
+        "UI13",
+        "S04",
+        "S09",
+        "S10",
+        "S14",
+        "S15"
+      ],
+      "completion": "输入400、业务拒绝ACK、幂等、四类事务/重启、保存暂停和脱敏错误反馈均有对应验收。"
+    }
+  ]
+}

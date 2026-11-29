@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LOCAL_DEMO HTTP contract, 2026-10-18",
+  "$defs": {
+    "DemoSessionRequest": {"type":"object","properties":{"nickname":{"type":"string","minLength":1,"maxLength":16}},"required":["nickname"],"additionalProperties":false},
+    "DemoCreateRoomRequest": {"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":30},"mode":{"$ref":"models.schema.json#/$defs/Mode"},"tableCapacity":{"const":2}},"required":["name","mode","tableCapacity"],"additionalProperties":false},
+    "DemoSession": {"type":"object","properties":{"userId":{"$ref":"models.schema.json#/$defs/DbId"},"nickname":{"type":"string","minLength":1,"maxLength":16},"currentRoomId":{"anyOf":[{"$ref":"models.schema.json#/$defs/Uuid"},{"type":"null"}]}},"required":["userId","nickname","currentRoomId"],"additionalProperties":false},
+    "DemoCapabilities": {"type":"object","properties":{"scope":{"const":"LOCAL_DEMO"},"supportedTableCapacities":{"type":"array","items":{"const":2},"minItems":1,"maxItems":1},"supportedModes":{"type":"array","items":{"$ref":"models.schema.json#/$defs/Mode"},"minItems":2,"maxItems":2,"uniqueItems":true},"persistence":{"const":false},"accounts":{"const":false},"protocolVersion":{"const":"1.0"}},"required":["scope","supportedTableCapacities","supportedModes","persistence","accounts","protocolVersion"],"additionalProperties":false},
+    "DemoSessionResponse": {"type":"object","properties":{"code":{"const":"OK"},"message":{"type":"string"},"data":{"$ref":"#/$defs/DemoSession"},"traceId":{"type":"string"}},"required":["code","message","data","traceId"],"additionalProperties":false},
+    "DemoCapabilitiesResponse": {"type":"object","properties":{"code":{"const":"OK"},"message":{"type":"string"},"data":{"$ref":"#/$defs/DemoCapabilities"},"traceId":{"type":"string"}},"required":["code","message","data","traceId"],"additionalProperties":false}
+  }
+}

@@ -1,0 +1,5 @@
+node_modules
+dist
+src/contracts/generated
+verification.txt
+package-lock.json

@@ -1,0 +1,18 @@
+
+> river-local-demo@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.0.5 E:/桌面/人工智能课程设计/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  11:22:13
+   Duration  477ms (import 60%, tests 19%, transform 17%, worker 4%)
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.21.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.1
+npm notice To update run: npm install -g npm@11.21.1
+npm notice

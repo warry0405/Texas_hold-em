@@ -1,0 +1,29 @@
+{
+  "name": "river-local-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "contracts:generate": "node scripts/generate-contracts.mjs",
+    "contracts:check": "node scripts/generate-contracts.mjs --check",
+    "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "typecheck": "vue-tsc --noEmit",
+    "test:unit": "vitest run",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "vue": "3.5.44",
+    "vue-router": "4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.10",
+    "json-schema-to-typescript": "16.0.0",
+    "playwright-core": "1.49.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.0.5",
+    "vue-tsc": "3.3.13"
+  }
+}

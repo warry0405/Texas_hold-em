@@ -1,0 +1,248 @@
+{
+  "date": "2026-10-17",
+  "stage": "predevelopment_audit",
+  "document_baseline": "0.2",
+  "assessment": "Fix identified contract/design gaps before freezing implementation baseline",
+  "scope": "Read-only audit; only audit records and README entry added",
+  "existing_subset_check": {
+    "http_operations": 23,
+    "client_commands": 8,
+    "server_events": 7,
+    "shared_models": 87,
+    "fixtures": 180,
+    "negative_fixtures": 16,
+    "issues": [],
+    "scope": "documentation subset validation; no running application tested"
+  },
+  "diagnostics": {
+    "invalid_openapi_operation_tags": [
+      {
+        "method": "get",
+        "path": "/auth/csrf",
+        "operationId": "getCsrf",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/auth/register",
+        "operationId": "register",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/auth/login",
+        "operationId": "login",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/auth/logout",
+        "operationId": "logout",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/me",
+        "operationId": "getMe",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "patch",
+        "path": "/me",
+        "operationId": "updateMe",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/rooms",
+        "operationId": "listRooms",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/rooms",
+        "operationId": "createRoom",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/rooms/join",
+        "operationId": "joinRoom",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/rooms/{roomId}",
+        "operationId": "getRoomSnapshot",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/matchmaking",
+        "operationId": "startMatchmaking",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "delete",
+        "path": "/matchmaking",
+        "operationId": "cancelMatchmaking",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/deck-templates",
+        "operationId": "listDeckTemplates",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "post",
+        "path": "/deck-templates",
+        "operationId": "createDeckTemplate",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/deck-templates/{id}",
+        "operationId": "getDeckTemplate",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "patch",
+        "path": "/deck-templates/{id}",
+        "operationId": "updateDeckTemplate",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "delete",
+        "path": "/deck-templates/{id}",
+        "operationId": "deleteDeckTemplate",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/history/matches",
+        "operationId": "listMatches",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/history/matches/{id}",
+        "operationId": "getMatch",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/history/hands/{id}",
+        "operationId": "getHand",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/rules",
+        "operationId": "getRules",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/health",
+        "operationId": "getHealth",
+        "tags": [
+          null
+        ]
+      },
+      {
+        "method": "get",
+        "path": "/capabilities",
+        "operationId": "getCapabilities",
+        "tags": [
+          null
+        ]
+      }
+    ],
+    "rejected_ack_without_known_room_version_schema_errors": [
+      "$.stateVersion: expected integer"
+    ],
+    "snapshot_has_current_hand_actions": false,
+    "confirmed_open_findings": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ]
+  },
+  "environment": {
+    "jdk": "17.0.12",
+    "javac": "17.0.12",
+    "maven": "3.9.9",
+    "maven_runtime": "E:/JDK17",
+    "maven_platform_encoding": "GBK",
+    "node": "22.16.0",
+    "npm": "11.4.2",
+    "mysql_client": "9.2.0",
+    "mysql_service": "Stopped",
+    "mysql_server_version": "not_queried",
+    "database_login_and_permissions": "not_tested",
+    "port_availability": "not_concluded; port query returned an error",
+    "git": "2.46.0.windows.1",
+    "git_repository": false
+  },
+  "not_performed": [
+    "business implementation",
+    "service start",
+    "database creation or modification",
+    "product dependency installation",
+    "full standard OpenAPI validator",
+    "application tests"
+  ],
+  "source_sha256": {
+    "docs\\contracts\\examples.json": "519c6d6456041ab686f1f8664482eae827027516ac7bc3ea46d08421a24a69ab",
+    "docs\\contracts\\models.schema.json": "e95b59b9b5c0b22aab660b3f803b1b0317f40dbd8213c48b35fe08a909a65d6c",
+    "docs\\contracts\\openapi.json": "e6b51e1e4afc862e36b94488d94d2b3c454fdf649d660e507335aa20255cbac0",
+    "docs\\contracts\\traceability.json": "6a0d60de2b6e4e2f2afe4b1e1dbfd3a86b52b5cddb979d2b0d19df7c2db4736a",
+    "docs\\contracts\\websocket.schema.json": "05aee465ba00321fa561c47e98a6af44b0e7c1ca16f39582b74f12d32769813e"
+  }
+}

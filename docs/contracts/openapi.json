@@ -1,0 +1,3926 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "德州扑克课设 HTTP API",
+    "version": "0.4.0",
+    "description": "设计契约，业务尚未实现。V1只启用2人；未来6/8/9能力分阶段启用。"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080/api/v1",
+      "description": "本机演示；开发由Vite同源代理/api/v1"
+    }
+  ],
+  "paths": {
+    "/auth/csrf": {
+      "get": {
+        "operationId": "getCsrf",
+        "summary": "H01 getCsrf",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "x-trace-id": "H01",
+        "x-requirements": [
+          "F01"
+        ],
+        "x-frontend": "authApi.getCsrf",
+        "x-backend": "AuthController#getCsrf",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetCsrfResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "headerName": "X-CSRF-TOKEN",
+                    "token": "示例"
+                  },
+                  "traceId": "doc-H01"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H01-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H01-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "register",
+        "summary": "H02 register",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H02",
+        "x-requirements": [
+          "F01"
+        ],
+        "x-frontend": "authApi.register",
+        "x-backend": "AuthController#register",
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/RegisterResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "userId": "101"
+                  },
+                  "traceId": "doc-H02"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-400"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-403"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：USERNAME_EXISTS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "USERNAME_EXISTS",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-409"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "业务失败：RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-429"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H02-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/RegisterRequest"
+              },
+              "example": {
+                "username": "student_a",
+                "password": "DemoPass17",
+                "nickname": "玩家甲",
+                "avatarId": "avatar-01"
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "USERNAME_EXISTS",
+          "VALIDATION_ERROR",
+          "CSRF_INVALID",
+          "RATE_LIMITED",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "H03 login",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H03",
+        "x-requirements": [
+          "F01"
+        ],
+        "x-frontend": "authApi.login",
+        "x-backend": "AuthController#login",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/LoginResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "userId": "101",
+                    "nickname": "玩家甲",
+                    "avatarId": "avatar-01"
+                  },
+                  "traceId": "doc-H03"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INVALID_CREDENTIALS",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H03-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H03-403"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "业务失败：RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H03-429"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H03-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H03-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H03-400"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/LoginRequest"
+              },
+              "example": {
+                "username": "student_a",
+                "password": "DemoPass17"
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "INVALID_CREDENTIALS",
+          "CSRF_INVALID",
+          "RATE_LIMITED",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "H04 logout",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H04",
+        "x-requirements": [
+          "F01",
+          "F11"
+        ],
+        "x-frontend": "authApi.logout",
+        "x-backend": "AuthController#logout",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/LogoutResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {},
+                  "traceId": "doc-H04"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H04-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H04-403"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H04-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H04-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H04-400"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/Empty"
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "H05 getMe",
+        "tags": [
+          "profile"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H05",
+        "x-requirements": [
+          "F02",
+          "F11"
+        ],
+        "x-frontend": "profileApi.getMe",
+        "x-backend": "ProfileController#getMe",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetMeResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "userId": "101",
+                    "nickname": "玩家甲",
+                    "avatarId": "avatar-01",
+                    "username": "student_a",
+                    "statsByMode": [
+                      {
+                        "mode": "HUMAN_VS_HUMAN",
+                        "played": 0,
+                        "wins": 0,
+                        "losses": 0,
+                        "points": 0
+                      },
+                      {
+                        "mode": "HUMAN_VS_BOT",
+                        "played": 0,
+                        "wins": 0,
+                        "losses": 0,
+                        "points": 0
+                      }
+                    ],
+                    "currentRoomId": null
+                  },
+                  "traceId": "doc-H05"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H05-401"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H05-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H05-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "patch": {
+        "operationId": "updateMe",
+        "summary": "H06 updateMe",
+        "tags": [
+          "profile"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H06",
+        "x-requirements": [
+          "F02"
+        ],
+        "x-frontend": "profileApi.updateMe",
+        "x-backend": "ProfileController#updateMe",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/UpdateMeResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "userId": "101",
+                    "nickname": "玩家甲",
+                    "avatarId": "avatar-01"
+                  },
+                  "traceId": "doc-H06"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H06-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H06-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H06-403"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H06-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H06-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/ProfileUpdateRequest"
+              },
+              "example": {
+                "nickname": "玩家甲",
+                "avatarId": "avatar-01"
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "VALIDATION_ERROR",
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/rooms": {
+      "get": {
+        "operationId": "listRooms",
+        "summary": "H07 listRooms",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "page"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "pageSize"
+          },
+          {
+            "name": "tableCapacity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/TableCapacity"
+            },
+            "description": "tableCapacity"
+          }
+        ],
+        "x-trace-id": "H07",
+        "x-requirements": [
+          "F03"
+        ],
+        "x-frontend": "roomApi.listRooms",
+        "x-backend": "RoomController#listRooms",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ListRoomsResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "items": [],
+                    "page": 1,
+                    "pageSize": 1,
+                    "total": 0
+                  },
+                  "traceId": "doc-H07"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H07-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H07-401"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H07-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H07-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "VALIDATION_ERROR",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "post": {
+        "operationId": "createRoom",
+        "summary": "H08 createRoom",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H08",
+        "x-requirements": [
+          "F03",
+          "F07",
+          "F12"
+        ],
+        "x-frontend": "roomApi.createRoom",
+        "x-backend": "RoomController#createRoom",
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/CreateRoomResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "roomId": "a0000000-0000-4000-8000-000000000001",
+                    "roomCode": "012345",
+                    "mode": "HUMAN_VS_HUMAN",
+                    "tableCapacity": 2,
+                    "phase": "WAITING_PLAYERS"
+                  },
+                  "traceId": "doc-H08"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID、FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-404"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：ALREADY_IN_ROOM、CAPACITY_NOT_ENABLED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "ALREADY_IN_ROOM",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H08-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/CreateRoomRequest"
+              },
+              "example": {
+                "name": "练习桌",
+                "mode": "HUMAN_VS_HUMAN",
+                "visibility": "PRIVATE",
+                "deckTemplateId": "1",
+                "tableCapacity": 2
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "VALIDATION_ERROR",
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "ALREADY_IN_ROOM",
+          "CAPACITY_NOT_ENABLED",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/rooms/join": {
+      "post": {
+        "operationId": "joinRoom",
+        "summary": "H09 joinRoom",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H09",
+        "x-requirements": [
+          "F03"
+        ],
+        "x-frontend": "roomApi.joinRoom",
+        "x-backend": "RoomController#joinRoom",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/JoinRoomResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "roomId": "a0000000-0000-4000-8000-000000000001",
+                    "roomCode": "012345",
+                    "mode": "HUMAN_VS_HUMAN",
+                    "tableCapacity": 2,
+                    "phase": "WAITING_PLAYERS"
+                  },
+                  "traceId": "doc-H09"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID、FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：ROOM_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "ROOM_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-404"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：ROOM_FULL、ALREADY_IN_ROOM、MATCH_STARTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "ROOM_FULL",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H09-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/JoinRoomRequest"
+              },
+              "example": {
+                "roomCode": "012345"
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "VALIDATION_ERROR",
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "ROOM_NOT_FOUND",
+          "ROOM_FULL",
+          "ALREADY_IN_ROOM",
+          "MATCH_STARTED",
+          "FORBIDDEN",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/rooms/{roomId}": {
+      "get": {
+        "operationId": "getRoomSnapshot",
+        "summary": "H10 getRoomSnapshot",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "roomId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            "description": "roomId"
+          }
+        ],
+        "x-trace-id": "H10",
+        "x-requirements": [
+          "F03",
+          "F11"
+        ],
+        "x-frontend": "roomApi.getRoomSnapshot",
+        "x-backend": "RoomController#getRoomSnapshot",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetRoomSnapshotResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "roomId": "a0000000-0000-4000-8000-000000000001",
+                    "roomCode": "012345",
+                    "name": "练习桌",
+                    "mode": "HUMAN_VS_HUMAN",
+                    "tableCapacity": 2,
+                    "startMinPlayers": 2,
+                    "hostSeat": 0,
+                    "canStartMatch": false,
+                    "phase": "IN_HAND",
+                    "stateVersion": 12,
+                    "serverTime": "2026-10-17T04:00:00.000Z",
+                    "matchId": "101",
+                    "handId": "201",
+                    "handNo": 1,
+                    "matchInitialTotal": 2000,
+                    "cashOutTotal": 0,
+                    "selfSeat": 0,
+                    "seats": [
+                      {
+                        "seat": 0,
+                        "participantType": "HUMAN",
+                        "userId": "101",
+                        "nickname": "玩家甲",
+                        "avatarId": "avatar-01",
+                        "connected": true,
+                        "ready": true,
+                        "inHand": true,
+                        "participantStatus": "ACTIVE",
+                        "stack": 990,
+                        "streetBet": 10,
+                        "totalContribution": 10,
+                        "folded": false,
+                        "allIn": false,
+                        "holeCards": [
+                          "As",
+                          "Kd"
+                        ]
+                      },
+                      {
+                        "seat": 1,
+                        "participantType": "HUMAN",
+                        "userId": "102",
+                        "nickname": "玩家乙",
+                        "avatarId": "avatar-02",
+                        "connected": true,
+                        "ready": true,
+                        "inHand": true,
+                        "participantStatus": "ACTIVE",
+                        "stack": 980,
+                        "streetBet": 20,
+                        "totalContribution": 20,
+                        "folded": false,
+                        "allIn": false,
+                        "holeCards": null
+                      }
+                    ],
+                    "street": "PREFLOP",
+                    "buttonSeat": 0,
+                    "smallBlindSeat": 0,
+                    "bigBlindSeat": 1,
+                    "actorSeat": 0,
+                    "turnId": "b0000000-0000-4000-8000-000000000001",
+                    "actionDeadlineAt": "2026-10-17T04:00:30.000Z",
+                    "nextHandAt": null,
+                    "reconnectDeadlineAt": null,
+                    "board": [],
+                    "potTotal": 30,
+                    "currentBet": 20,
+                    "lastFullRaiseSize": 20,
+                    "legalActions": {
+                      "types": [
+                        "FOLD",
+                        "CALL",
+                        "RAISE",
+                        "ALL_IN"
+                      ],
+                      "callCost": 10,
+                      "minBetTo": null,
+                      "minRaiseTo": 40,
+                      "maxRaiseTo": 1000
+                    },
+                    "surrenderSeats": [],
+                    "leaveAfterHandSeats": [],
+                    "botThinkingSeats": [],
+                    "result": null,
+                    "matchResult": null,
+                    "actions": [],
+                    "actionLogStartSeq": 1,
+                    "actionLogTruncated": false,
+                    "pendingPersistence": null
+                  },
+                  "traceId": "doc-H10"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H10-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H10-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：ROOM_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "ROOM_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H10-404"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H10-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H10-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H10-400"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "FORBIDDEN",
+          "ROOM_NOT_FOUND",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/matchmaking": {
+      "post": {
+        "operationId": "startMatchmaking",
+        "summary": "H11 startMatchmaking",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H11",
+        "x-requirements": [
+          "F04"
+        ],
+        "x-frontend": "roomApi.startMatchmaking",
+        "x-backend": "RoomController#startMatchmaking",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/StartMatchmakingResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "roomId": "a0000000-0000-4000-8000-000000000001",
+                    "roomCode": "012345",
+                    "mode": "HUMAN_VS_HUMAN",
+                    "tableCapacity": 2,
+                    "phase": "WAITING_PLAYERS"
+                  },
+                  "traceId": "doc-H11"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-403"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：ALREADY_IN_ROOM、CAPACITY_NOT_ENABLED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "ALREADY_IN_ROOM",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H11-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/MatchmakingRequest"
+              },
+              "example": {
+                "tableCapacity": 2
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "VALIDATION_ERROR",
+          "ALREADY_IN_ROOM",
+          "CAPACITY_NOT_ENABLED",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "delete": {
+        "operationId": "cancelMatchmaking",
+        "summary": "H12 cancelMatchmaking",
+        "tags": [
+          "room"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            "description": "本次取消请求的UUID，重发沿用；同时作为ROOM_LEFT.requestId"
+          }
+        ],
+        "x-trace-id": "H12",
+        "x-requirements": [
+          "F04"
+        ],
+        "x-frontend": "roomApi.cancelMatchmaking",
+        "x-backend": "RoomController#cancelMatchmaking",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/CancelMatchmakingResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {},
+                  "traceId": "doc-H12"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H12-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H12-403"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：MATCH_STARTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "MATCH_STARTED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H12-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H12-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H12-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H12-400"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/Empty"
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "MATCH_STARTED",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/deck-templates": {
+      "get": {
+        "operationId": "listDeckTemplates",
+        "summary": "H13 listDeckTemplates",
+        "tags": [
+          "deck"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "page"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "pageSize"
+          }
+        ],
+        "x-trace-id": "H13",
+        "x-requirements": [
+          "F07"
+        ],
+        "x-frontend": "deckApi.listDeckTemplates",
+        "x-backend": "DeckController#listDeckTemplates",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ListDeckTemplatesResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "items": [],
+                    "page": 1,
+                    "pageSize": 1,
+                    "total": 0
+                  },
+                  "traceId": "doc-H13"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H13-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H13-401"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H13-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H13-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "VALIDATION_ERROR",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "post": {
+        "operationId": "createDeckTemplate",
+        "summary": "H14 createDeckTemplate",
+        "tags": [
+          "deck"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [],
+        "x-trace-id": "H14",
+        "x-requirements": [
+          "F07"
+        ],
+        "x-frontend": "deckApi.createDeckTemplate",
+        "x-backend": "DeckController#createDeckTemplate",
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/CreateDeckTemplateResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "deckTemplateId": "101",
+                    "version": 0
+                  },
+                  "traceId": "doc-H14"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：DECK_INVALID、VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "DECK_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-403"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：TEMPLATE_LIMIT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "TEMPLATE_LIMIT",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H14-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/DeckCreateRequest"
+              },
+              "example": {
+                "name": "示例",
+                "description": "示例",
+                "cardOrder": [
+                  "2c",
+                  "2d",
+                  "2h",
+                  "2s",
+                  "3c",
+                  "3d",
+                  "3h",
+                  "3s",
+                  "4c",
+                  "4d",
+                  "4h",
+                  "4s",
+                  "5c",
+                  "5d",
+                  "5h",
+                  "5s",
+                  "6c",
+                  "6d",
+                  "6h",
+                  "6s",
+                  "7c",
+                  "7d",
+                  "7h",
+                  "7s",
+                  "8c",
+                  "8d",
+                  "8h",
+                  "8s",
+                  "9c",
+                  "9d",
+                  "9h",
+                  "9s",
+                  "Tc",
+                  "Td",
+                  "Th",
+                  "Ts",
+                  "Jc",
+                  "Jd",
+                  "Jh",
+                  "Js",
+                  "Qc",
+                  "Qd",
+                  "Qh",
+                  "Qs",
+                  "Kc",
+                  "Kd",
+                  "Kh",
+                  "Ks",
+                  "Ac",
+                  "Ad",
+                  "Ah",
+                  "As"
+                ]
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "DECK_INVALID",
+          "VALIDATION_ERROR",
+          "TEMPLATE_LIMIT",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/deck-templates/{id}": {
+      "get": {
+        "operationId": "getDeckTemplate",
+        "summary": "H15 getDeckTemplate",
+        "tags": [
+          "deck"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "description": "id"
+          }
+        ],
+        "x-trace-id": "H15",
+        "x-requirements": [
+          "F07"
+        ],
+        "x-frontend": "deckApi.getDeckTemplate",
+        "x-backend": "DeckController#getDeckTemplate",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetDeckTemplateResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "deckTemplateId": "101",
+                    "name": "示例",
+                    "description": "示例",
+                    "version": 0,
+                    "isSystem": false,
+                    "cardCount": 52,
+                    "cardOrder": [
+                      "2c",
+                      "2d",
+                      "2h",
+                      "2s",
+                      "3c",
+                      "3d",
+                      "3h",
+                      "3s",
+                      "4c",
+                      "4d",
+                      "4h",
+                      "4s",
+                      "5c",
+                      "5d",
+                      "5h",
+                      "5s",
+                      "6c",
+                      "6d",
+                      "6h",
+                      "6s",
+                      "7c",
+                      "7d",
+                      "7h",
+                      "7s",
+                      "8c",
+                      "8d",
+                      "8h",
+                      "8s",
+                      "9c",
+                      "9d",
+                      "9h",
+                      "9s",
+                      "Tc",
+                      "Td",
+                      "Th",
+                      "Ts",
+                      "Jc",
+                      "Jd",
+                      "Jh",
+                      "Js",
+                      "Qc",
+                      "Qd",
+                      "Qh",
+                      "Qs",
+                      "Kc",
+                      "Kd",
+                      "Kh",
+                      "Ks",
+                      "Ac",
+                      "Ad",
+                      "Ah",
+                      "As"
+                    ]
+                  },
+                  "traceId": "doc-H15"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H15-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H15-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H15-404"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H15-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H15-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H15-400"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "patch": {
+        "operationId": "updateDeckTemplate",
+        "summary": "H16 updateDeckTemplate",
+        "tags": [
+          "deck"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "description": "id"
+          }
+        ],
+        "x-trace-id": "H16",
+        "x-requirements": [
+          "F07"
+        ],
+        "x-frontend": "deckApi.updateDeckTemplate",
+        "x-backend": "DeckController#updateDeckTemplate",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/UpdateDeckTemplateResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "deckTemplateId": "101",
+                    "version": 0
+                  },
+                  "traceId": "doc-H16"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：DECK_INVALID、VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "DECK_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID、FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-404"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：VERSION_CONFLICT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VERSION_CONFLICT",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H16-503"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "models.schema.json#/$defs/DeckUpdateRequest"
+              },
+              "example": {
+                "name": "示例",
+                "description": "示例",
+                "cardOrder": [
+                  "2c",
+                  "2d",
+                  "2h",
+                  "2s",
+                  "3c",
+                  "3d",
+                  "3h",
+                  "3s",
+                  "4c",
+                  "4d",
+                  "4h",
+                  "4s",
+                  "5c",
+                  "5d",
+                  "5h",
+                  "5s",
+                  "6c",
+                  "6d",
+                  "6h",
+                  "6s",
+                  "7c",
+                  "7d",
+                  "7h",
+                  "7s",
+                  "8c",
+                  "8d",
+                  "8h",
+                  "8s",
+                  "9c",
+                  "9d",
+                  "9h",
+                  "9s",
+                  "Tc",
+                  "Td",
+                  "Th",
+                  "Ts",
+                  "Jc",
+                  "Jd",
+                  "Jh",
+                  "Js",
+                  "Qc",
+                  "Qd",
+                  "Qh",
+                  "Qs",
+                  "Kc",
+                  "Kd",
+                  "Kh",
+                  "Ks",
+                  "Ac",
+                  "Ad",
+                  "Ah",
+                  "As"
+                ],
+                "expectedVersion": 0
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "DECK_INVALID",
+          "VERSION_CONFLICT",
+          "VALIDATION_ERROR",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDeckTemplate",
+        "summary": "H17 deleteDeckTemplate",
+        "tags": [
+          "deck"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "description": "id"
+          },
+          {
+            "name": "expectedVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            "description": "expectedVersion"
+          }
+        ],
+        "x-trace-id": "H17",
+        "x-requirements": [
+          "F07"
+        ],
+        "x-frontend": "deckApi.deleteDeckTemplate",
+        "x-backend": "DeckController#deleteDeckTemplate",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/DeleteDeckTemplateResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {},
+                  "traceId": "doc-H17"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：CSRF_INVALID、FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "CSRF_INVALID",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-404"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务失败：VERSION_CONFLICT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VERSION_CONFLICT",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-409"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H17-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "CSRF_INVALID",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "VERSION_CONFLICT",
+          "VALIDATION_ERROR",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/history/matches": {
+      "get": {
+        "operationId": "listMatches",
+        "summary": "H18 listMatches",
+        "tags": [
+          "history"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "page"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "pageSize"
+          },
+          {
+            "name": "tableCapacity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/TableCapacity"
+            },
+            "description": "tableCapacity"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/Mode"
+            },
+            "description": "mode"
+          }
+        ],
+        "x-trace-id": "H18",
+        "x-requirements": [
+          "F09"
+        ],
+        "x-frontend": "historyApi.listMatches",
+        "x-backend": "HistoryController#listMatches",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ListMatchesResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "items": [],
+                    "page": 1,
+                    "pageSize": 1,
+                    "total": 0
+                  },
+                  "traceId": "doc-H18"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "业务失败：VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H18-400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H18-401"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H18-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H18-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "VALIDATION_ERROR",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/history/matches/{id}": {
+      "get": {
+        "operationId": "getMatch",
+        "summary": "H19 getMatch",
+        "tags": [
+          "history"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "description": "id"
+          }
+        ],
+        "x-trace-id": "H19",
+        "x-requirements": [
+          "F09"
+        ],
+        "x-frontend": "historyApi.getMatch",
+        "x-backend": "HistoryController#getMatch",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetMatchResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "summary": {
+                      "matchId": "101",
+                      "mode": "HUMAN_VS_HUMAN",
+                      "tableCapacity": 2,
+                      "status": "ACTIVE",
+                      "selfSeat": 0,
+                      "opponents": [
+                        {
+                          "seat": 1,
+                          "participantType": "HUMAN",
+                          "userId": "102",
+                          "nickname": "玩家1",
+                          "avatarId": "avatar-02"
+                        }
+                      ],
+                      "winnerSeats": [],
+                      "pointsDelta": 0,
+                      "startedAt": "2026-10-17T04:00:00.000Z",
+                      "endedAt": null,
+                      "endReason": null
+                    },
+                    "participants": [
+                      {
+                        "seat": 0,
+                        "participantType": "HUMAN",
+                        "userId": "101",
+                        "nickname": "玩家0",
+                        "avatarId": "avatar-01"
+                      },
+                      {
+                        "seat": 1,
+                        "participantType": "HUMAN",
+                        "userId": "102",
+                        "nickname": "玩家1",
+                        "avatarId": "avatar-02"
+                      }
+                    ],
+                    "hands": []
+                  },
+                  "traceId": "doc-H19"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H19-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H19-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H19-404"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H19-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H19-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H19-400"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/history/hands/{id}": {
+      "get": {
+        "operationId": "getHand",
+        "summary": "H20 getHand",
+        "tags": [
+          "history"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "description": "id"
+          }
+        ],
+        "x-trace-id": "H20",
+        "x-requirements": [
+          "F09",
+          "F12"
+        ],
+        "x-frontend": "historyApi.getHand",
+        "x-backend": "HistoryController#getHand",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetHandResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "summary": {
+                      "handId": "101",
+                      "handNo": 1,
+                      "status": "ACTIVE",
+                      "endReason": null,
+                      "startedAt": "2026-10-17T04:00:00.000Z",
+                      "endedAt": null
+                    },
+                    "result": null,
+                    "actions": [],
+                    "botDecisions": []
+                  },
+                  "traceId": "doc-H20"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "业务失败：UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "UNAUTHENTICATED",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H20-401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "业务失败：FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H20-403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "业务失败：RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "RESOURCE_NOT_FOUND",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H20-404"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H20-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H20-503"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入结构、路径或参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "输入格式不符合要求",
+                  "data": null,
+                  "traceId": "doc-H20-400"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "UNAUTHENTICATED",
+          "FORBIDDEN",
+          "RESOURCE_NOT_FOUND",
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/rules": {
+      "get": {
+        "operationId": "getRules",
+        "summary": "H21 getRules",
+        "tags": [
+          "system"
+        ],
+        "security": [],
+        "parameters": [],
+        "x-trace-id": "H21",
+        "x-requirements": [
+          "F08"
+        ],
+        "x-frontend": "systemApi.getRules",
+        "x-backend": "SystemController#getRules",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetRulesResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "ruleVersion": "HU-1.0",
+                    "sections": [
+                      {
+                        "id": "示例",
+                        "title": "示例",
+                        "body": "示例"
+                      }
+                    ]
+                  },
+                  "traceId": "doc-H21"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H21-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H21-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "H22 getHealth",
+        "tags": [
+          "system"
+        ],
+        "security": [],
+        "parameters": [],
+        "x-trace-id": "H22",
+        "x-requirements": [
+          "F13"
+        ],
+        "x-frontend": "systemApi.getHealth",
+        "x-backend": "SystemController#getHealth",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetHealthResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "status": "UP",
+                    "version": "0.1.0"
+                  },
+                  "traceId": "doc-H22"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H22-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H22-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    },
+    "/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "H23 getCapabilities",
+        "tags": [
+          "system"
+        ],
+        "security": [],
+        "parameters": [],
+        "x-trace-id": "H23",
+        "x-requirements": [
+          "F03",
+          "F05",
+          "M01",
+          "M02",
+          "M03"
+        ],
+        "x-frontend": "systemApi.getCapabilities",
+        "x-backend": "SystemController#getCapabilities",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/GetCapabilitiesResponse"
+                },
+                "example": {
+                  "code": "OK",
+                  "message": "成功",
+                  "data": {
+                    "protocolVersion": "1.0",
+                    "supportedTableCapacities": [
+                      2
+                    ],
+                    "supportedModes": [
+                      "HUMAN_VS_HUMAN",
+                      "HUMAN_VS_BOT"
+                    ],
+                    "startMinPlayers": 2,
+                    "enabledCommands": [
+                      "READY_MATCH",
+                      "START_MATCH",
+                      "GAME_ACTION",
+                      "MATCH_SURRENDER",
+                      "LEAVE_ROOM",
+                      "PERSISTENCE_RETRY",
+                      "SNAPSHOT_REQUEST",
+                      "PING"
+                    ],
+                    "ruleVersion": "HU-1.0",
+                    "botProfiles": [
+                      "BASIC_MC_V1"
+                    ]
+                  },
+                  "traceId": "doc-H23"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "业务失败：INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H23-500"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "业务失败：PERSISTENCE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "models.schema.json#/$defs/ErrorResponse"
+                },
+                "example": {
+                  "code": "PERSISTENCE_UNAVAILABLE",
+                  "message": "操作未完成，请根据错误码处理",
+                  "data": null,
+                  "traceId": "doc-H23-503"
+                }
+              }
+            }
+          }
+        },
+        "x-error-codes": [
+          "INTERNAL_ERROR",
+          "PERSISTENCE_UNAVAILABLE"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID",
+        "description": "Session Cookie；注册/登录允许匿名Session，其余私有操作要求已认证"
+      },
+      "csrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-TOKEN",
+        "description": "修改类请求必须从getCsrf获取最新令牌"
+      }
+    },
+    "schemas": {
+      "DbId": {
+        "$ref": "models.schema.json#/$defs/DbId"
+      },
+      "Uuid": {
+        "$ref": "models.schema.json#/$defs/Uuid"
+      },
+      "Timestamp": {
+        "$ref": "models.schema.json#/$defs/Timestamp"
+      },
+      "Seat": {
+        "$ref": "models.schema.json#/$defs/Seat"
+      },
+      "Chips": {
+        "$ref": "models.schema.json#/$defs/Chips"
+      },
+      "Version": {
+        "$ref": "models.schema.json#/$defs/Version"
+      },
+      "Card": {
+        "$ref": "models.schema.json#/$defs/Card"
+      },
+      "CardOrder": {
+        "$ref": "models.schema.json#/$defs/CardOrder"
+      },
+      "AvatarId": {
+        "$ref": "models.schema.json#/$defs/AvatarId"
+      },
+      "TableCapacity": {
+        "$ref": "models.schema.json#/$defs/TableCapacity"
+      },
+      "Mode": {
+        "$ref": "models.schema.json#/$defs/Mode"
+      },
+      "Phase": {
+        "$ref": "models.schema.json#/$defs/Phase"
+      },
+      "MatchStatus": {
+        "$ref": "models.schema.json#/$defs/MatchStatus"
+      },
+      "HandStatus": {
+        "$ref": "models.schema.json#/$defs/HandStatus"
+      },
+      "ActionType": {
+        "$ref": "models.schema.json#/$defs/ActionType"
+      },
+      "Source": {
+        "$ref": "models.schema.json#/$defs/Source"
+      },
+      "Street": {
+        "$ref": "models.schema.json#/$defs/Street"
+      },
+      "Visibility": {
+        "$ref": "models.schema.json#/$defs/Visibility"
+      },
+      "EndReason": {
+        "$ref": "models.schema.json#/$defs/EndReason"
+      },
+      "ErrorCode": {
+        "$ref": "models.schema.json#/$defs/ErrorCode"
+      },
+      "Empty": {
+        "$ref": "models.schema.json#/$defs/Empty"
+      },
+      "ErrorResponse": {
+        "$ref": "models.schema.json#/$defs/ErrorResponse"
+      },
+      "CsrfData": {
+        "$ref": "models.schema.json#/$defs/CsrfData"
+      },
+      "RegisterRequest": {
+        "$ref": "models.schema.json#/$defs/RegisterRequest"
+      },
+      "LoginRequest": {
+        "$ref": "models.schema.json#/$defs/LoginRequest"
+      },
+      "ProfileUpdateRequest": {
+        "$ref": "models.schema.json#/$defs/ProfileUpdateRequest"
+      },
+      "UserIdData": {
+        "$ref": "models.schema.json#/$defs/UserIdData"
+      },
+      "ProfileData": {
+        "$ref": "models.schema.json#/$defs/ProfileData"
+      },
+      "ModeStats": {
+        "$ref": "models.schema.json#/$defs/ModeStats"
+      },
+      "MeData": {
+        "$ref": "models.schema.json#/$defs/MeData"
+      },
+      "CreateRoomRequest": {
+        "$ref": "models.schema.json#/$defs/CreateRoomRequest"
+      },
+      "JoinRoomRequest": {
+        "$ref": "models.schema.json#/$defs/JoinRoomRequest"
+      },
+      "MatchmakingRequest": {
+        "$ref": "models.schema.json#/$defs/MatchmakingRequest"
+      },
+      "RoomJoinedData": {
+        "$ref": "models.schema.json#/$defs/RoomJoinedData"
+      },
+      "RoomListItem": {
+        "$ref": "models.schema.json#/$defs/RoomListItem"
+      },
+      "DeckCreateRequest": {
+        "$ref": "models.schema.json#/$defs/DeckCreateRequest"
+      },
+      "DeckUpdateRequest": {
+        "$ref": "models.schema.json#/$defs/DeckUpdateRequest"
+      },
+      "DeckSavedData": {
+        "$ref": "models.schema.json#/$defs/DeckSavedData"
+      },
+      "DeckSummary": {
+        "$ref": "models.schema.json#/$defs/DeckSummary"
+      },
+      "DeckDetail": {
+        "$ref": "models.schema.json#/$defs/DeckDetail"
+      },
+      "ParticipantSummary": {
+        "$ref": "models.schema.json#/$defs/ParticipantSummary"
+      },
+      "SeatView": {
+        "$ref": "models.schema.json#/$defs/SeatView"
+      },
+      "LegalActions": {
+        "$ref": "models.schema.json#/$defs/LegalActions"
+      },
+      "RevealedHole": {
+        "$ref": "models.schema.json#/$defs/RevealedHole"
+      },
+      "PotAward": {
+        "$ref": "models.schema.json#/$defs/PotAward"
+      },
+      "PotResult": {
+        "$ref": "models.schema.json#/$defs/PotResult"
+      },
+      "SeatResult": {
+        "$ref": "models.schema.json#/$defs/SeatResult"
+      },
+      "HandResult": {
+        "$ref": "models.schema.json#/$defs/HandResult"
+      },
+      "Standing": {
+        "$ref": "models.schema.json#/$defs/Standing"
+      },
+      "MatchResult": {
+        "$ref": "models.schema.json#/$defs/MatchResult"
+      },
+      "RoomSnapshot": {
+        "$ref": "models.schema.json#/$defs/RoomSnapshot"
+      },
+      "BotDecisionView": {
+        "$ref": "models.schema.json#/$defs/BotDecisionView"
+      },
+      "ActionView": {
+        "$ref": "models.schema.json#/$defs/ActionView"
+      },
+      "HandSummary": {
+        "$ref": "models.schema.json#/$defs/HandSummary"
+      },
+      "MatchSummary": {
+        "$ref": "models.schema.json#/$defs/MatchSummary"
+      },
+      "MatchDetail": {
+        "$ref": "models.schema.json#/$defs/MatchDetail"
+      },
+      "HandDetail": {
+        "$ref": "models.schema.json#/$defs/HandDetail"
+      },
+      "RuleSection": {
+        "$ref": "models.schema.json#/$defs/RuleSection"
+      },
+      "RulesData": {
+        "$ref": "models.schema.json#/$defs/RulesData"
+      },
+      "Capabilities": {
+        "$ref": "models.schema.json#/$defs/Capabilities"
+      },
+      "HealthData": {
+        "$ref": "models.schema.json#/$defs/HealthData"
+      },
+      "RoomPage": {
+        "$ref": "models.schema.json#/$defs/RoomPage"
+      },
+      "DeckPage": {
+        "$ref": "models.schema.json#/$defs/DeckPage"
+      },
+      "MatchPage": {
+        "$ref": "models.schema.json#/$defs/MatchPage"
+      },
+      "GetCsrfResponse": {
+        "$ref": "models.schema.json#/$defs/GetCsrfResponse"
+      },
+      "RegisterResponse": {
+        "$ref": "models.schema.json#/$defs/RegisterResponse"
+      },
+      "LoginResponse": {
+        "$ref": "models.schema.json#/$defs/LoginResponse"
+      },
+      "LogoutResponse": {
+        "$ref": "models.schema.json#/$defs/LogoutResponse"
+      },
+      "GetMeResponse": {
+        "$ref": "models.schema.json#/$defs/GetMeResponse"
+      },
+      "UpdateMeResponse": {
+        "$ref": "models.schema.json#/$defs/UpdateMeResponse"
+      },
+      "ListRoomsResponse": {
+        "$ref": "models.schema.json#/$defs/ListRoomsResponse"
+      },
+      "CreateRoomResponse": {
+        "$ref": "models.schema.json#/$defs/CreateRoomResponse"
+      },
+      "JoinRoomResponse": {
+        "$ref": "models.schema.json#/$defs/JoinRoomResponse"
+      },
+      "GetRoomSnapshotResponse": {
+        "$ref": "models.schema.json#/$defs/GetRoomSnapshotResponse"
+      },
+      "StartMatchmakingResponse": {
+        "$ref": "models.schema.json#/$defs/StartMatchmakingResponse"
+      },
+      "CancelMatchmakingResponse": {
+        "$ref": "models.schema.json#/$defs/CancelMatchmakingResponse"
+      },
+      "ListDeckTemplatesResponse": {
+        "$ref": "models.schema.json#/$defs/ListDeckTemplatesResponse"
+      },
+      "CreateDeckTemplateResponse": {
+        "$ref": "models.schema.json#/$defs/CreateDeckTemplateResponse"
+      },
+      "GetDeckTemplateResponse": {
+        "$ref": "models.schema.json#/$defs/GetDeckTemplateResponse"
+      },
+      "UpdateDeckTemplateResponse": {
+        "$ref": "models.schema.json#/$defs/UpdateDeckTemplateResponse"
+      },
+      "DeleteDeckTemplateResponse": {
+        "$ref": "models.schema.json#/$defs/DeleteDeckTemplateResponse"
+      },
+      "ListMatchesResponse": {
+        "$ref": "models.schema.json#/$defs/ListMatchesResponse"
+      },
+      "GetMatchResponse": {
+        "$ref": "models.schema.json#/$defs/GetMatchResponse"
+      },
+      "GetHandResponse": {
+        "$ref": "models.schema.json#/$defs/GetHandResponse"
+      },
+      "GetRulesResponse": {
+        "$ref": "models.schema.json#/$defs/GetRulesResponse"
+      },
+      "GetHealthResponse": {
+        "$ref": "models.schema.json#/$defs/GetHealthResponse"
+      },
+      "GetCapabilitiesResponse": {
+        "$ref": "models.schema.json#/$defs/GetCapabilitiesResponse"
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "document_version": "0.3",
+  "verified_at_utc": "2026-10-17T07:01:40.118057+00:00",
+  "scope": "documentation/contracts/examples/validation tooling only",
+  "application_created": false,
+  "product_dependencies_installed": false,
+  "database_changed": false,
+  "all_commands_exit_zero": true,
+  "subset_validation": {
+    "http_operations": 23,
+    "client_commands": 8,
+    "server_events": 8,
+    "shared_models": 89,
+    "fixtures": 209,
+    "negative_fixtures": 29,
+    "issues": [],
+    "scope": "documentation subset validation; no running application tested"
+  },
+  "regression_tests": {
+    "count": 10,
+    "exit_code": 0,
+    "red_phase_observed": true,
+    "red_examples": [
+      "null metadata tags ignored",
+      "absent room rejected ACK unrepresentable",
+      "retry required nonexistent handId",
+      "ROOM_LEFT missing",
+      "action log gaps and bot seat association ignored",
+      "automatic CALL and duplicate turnId ignored"
+    ]
+  },
+  "standard_validation": {
+    "official_openapi_structure_schema": "https://spec.openapis.org/oas/3.1/schema/2025-09-15",
+    "official_schema_sha256": "d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed",
+    "jsonschema_version": "4.26.0",
+    "referencing_version": "0.37.0",
+    "fixtures": 209,
+    "null_tag_negative_detected": true,
+    "issues": [],
+    "scope": "official OAS structure + Draft 2020-12 schemas/fixtures + project semantics; no application tested; not openapi-spec-validator"
+  },
+  "fixed_findings": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "scripts/generate_contract_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "docs\\contracts\\字段字典.md\ndocs\\07-接口追踪矩阵.md\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "scripts/validate_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"http_operations\": 23,\n  \"client_commands\": 8,\n  \"server_events\": 8,\n  \"shared_models\": 89,\n  \"fixtures\": 209,\n  \"negative_fixtures\": 29,\n  \"issues\": [],\n  \"scope\": \"documentation subset validation; no running application tested\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_absent_or_forbidden_room_can_reject_without_disclosing_version (test_validate_docs.ContractRegressionTests.test_absent_or_forbidden_room_can_reject_without_disclosing_version) ... ok\ntest_accepted_ack_requires_real_version (test_validate_docs.ContractRegressionTests.test_accepted_ack_requires_real_version) ... ok\ntest_action_log_gap_is_detected (test_validate_docs.ContractRegressionTests.test_action_log_gap_is_detected) ... ok\ntest_live_action_log_cannot_reuse_turn_id (test_validate_docs.ContractRegressionTests.test_live_action_log_cannot_reuse_turn_id) ... ok\ntest_multi_bot_history_cannot_join_on_turn_alone (test_validate_docs.ContractRegressionTests.test_multi_bot_history_cannot_join_on_turn_alone) ... ok\ntest_null_openapi_tag_is_detected (test_validate_docs.ContractRegressionTests.test_null_openapi_tag_is_detected) ... ok\ntest_pending_phase_requires_an_operation (test_validate_docs.ContractRegressionTests.test_pending_phase_requires_an_operation) ... ok\ntest_retry_can_address_a_start_operation_without_hand_id (test_validate_docs.ContractRegressionTests.test_retry_can_address_a_start_operation_without_hand_id) ... ok\ntest_room_left_can_be_replayed_after_room_deletion (test_validate_docs.ContractRegressionTests.test_room_left_can_be_replayed_after_room_deletion) ... ok\ntest_timeout_cannot_call_or_pay_chips (test_validate_docs.ContractRegressionTests.test_timeout_cannot_call_or_pay_chips) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.106s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\57039\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/validate_standard_contracts.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"official_openapi_structure_schema\": \"https://spec.openapis.org/oas/3.1/schema/2025-09-15\",\n  \"official_schema_sha256\": \"d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed\",\n  \"jsonschema_version\": \"4.26.0\",\n  \"referencing_version\": \"0.37.0\",\n  \"fixtures\": 209,\n  \"null_tag_negative_detected\": true,\n  \"issues\": [],\n  \"scope\": \"official OAS structure + Draft 2020-12 schemas/fixtures + project semantics; no application tested; not openapi-spec-validator\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "README.md": "361c7d30f96f786f803e20c313beeca199b83005002eafac44e5837182d92bc1",
+    "AGENTS.md": "5f007a5c2bc131a1f7b053752081eabc1745ef4d0fef5ebf8f4563eb76358ec4",
+    "docs/01-需求与验收.md": "ac615fcd53fb256dfa1cfd452c27520aa30d4be43da28c5e01455f490548b332",
+    "docs/02-游戏规则与电脑策略.md": "8eb66da5408463199692400eb9c74dbe1697a939668cd080a093cba20ebe53e5",
+    "docs/03-架构与数据设计.md": "ec8dd0d0f1f298b2bb5f727305f106f663f31e82883fad488cf6e0a0c50cb853",
+    "docs/04-HTTP与WebSocket协议.md": "b2a67a4d930f4fa42fb3d8fa60b04a36d03f4f147460e2c21922032ba6285d2d",
+    "docs/05-页面与交互.md": "c9cb96ec4351948e7b69ae360191a730e5c06e81fa2a248f14aa491dfc1025a0",
+    "docs/06-测试与交付.md": "d35c8abbeeec30709a944e16f07b013ee8ae8d29e380e1126eb776e4b8ea2375",
+    "docs/07-接口追踪矩阵.md": "b1386f6d0790cc72412bbc775d7479cda9a36b2d018973f6f1d62b7fd04d26ff",
+    "docs/08-开发规范.md": "5c97240a253097e432c46d2a2e3d7ca25cbc541fc781d30984903a5396e670e8",
+    "docs/09-多人桌扩展设计.md": "c03f8346c25c0160e3b87d8dd9a535c32bd50946625f6ee763f4e9703f65fa47",
+    "docs/10-开发前检查与待办.md": "b628916d540227ede8379de254b870093d54256e35494ce4d2556065ad9184be",
+    "docs/11-保存恢复与离房流程.md": "50cf00c349fb7278326cecb855e7c5bdda26c37869b74174081afccf8576d3a6",
+    "docs/contracts/examples.json": "d11b0e0fd12323bc8779c327a2ad3af1ce9d2505592ead5033114a1af3b67518",
+    "docs/contracts/models.schema.json": "62bbab809c4cfac3181456a33a506bcb003592815445cbc399e7f3d4618c78cf",
+    "docs/contracts/openapi.json": "abf67dcede52ffd269f0fc2b4fdea61bb65b503195395992ec38682741a039b1",
+    "docs/contracts/README.md": "704a12740feb16e3cb8c4d9e2d7fdb15f92a3792707f35462e6b3b7b0062f351",
+    "docs/contracts/traceability.json": "6dd697b623f743063f9759523612827ab32ec3148319bf497f477d91b66d132a",
+    "docs/contracts/websocket.schema.json": "9afd05824ac4cf7305dfc0c61d46f846c8306083e9eb0ba81b51b0d6bd34cfaa",
+    "docs/contracts/字段字典.md": "e55ccf5c00954219d55c37e1684a5d5120840d186fbb8d7594eacb27a288acbe",
+    "docs/superpowers/specs/2026-10-17-holdem-design.md": "9f0e6813324a4a1d8c2154a6d79780c7457019f04adff0a0e3f3de9b88df5f2f",
+    "scripts/generate_contract_docs.py": "efa0cced202ba490ffa3c7cf45600f34d44ee56864e41ae123c6b8db3d4cd00e",
+    "scripts/test_validate_docs.py": "373c545e727f34106103d57d7b3a57631fa2ec0ee86ef12dac69367f07d66de0",
+    "scripts/validate_docs.py": "9ccbde8eb38e5bf59d2f0f7dc811549d3bba1a3ca0e050cbd7fefdedc1514cd2",
+    "scripts/validate_standard_contracts.py": "2e0a0492a671db3c8cbed508c03da50431ff1e261b5fac1b08bd85a9d83dc484",
+    "scripts/vendor/openapi-3.1-2025-09-15.schema.json": "d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed",
+    "scripts/vendor/README.md": "e87d69656079051bdb161150ea124259b9c19e8ffef1e383a45cbb5f845f2b87"
+  },
+  "limitations": [
+    "No Java/frontend build, game, live browser, database transaction failure injection or performance test run",
+    "Official OAS structure schema intentionally omits Schema Object internals; checked separately as Draft 2020-12",
+    "openapi-spec-validator not installed or executed",
+    "Remaining environment and implementation preparation listed in docs/10-开发前检查与待办.md"
+  ]
+}

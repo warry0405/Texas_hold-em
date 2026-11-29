@@ -1,0 +1,1094 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebSocket协议 文档0.4",
+  "$defs": {
+    "READY_MATCHCommand": {
+      "type": "object",
+      "description": "客户端命令 READY_MATCH",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "READY_MATCH"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "payload": {
+          "type": "object",
+          "description": "设置准备",
+          "properties": {
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "START_MATCHCommand": {
+      "type": "object",
+      "description": "客户端命令 START_MATCH",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "START_MATCH"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "payload": {
+          "type": "object",
+          "description": "由房主开始本场",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "GAME_ACTIONCommand": {
+      "type": "object",
+      "description": "客户端命令 GAME_ACTION",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "GAME_ACTION"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "handId": {
+          "$ref": "models.schema.json#/$defs/DbId"
+        },
+        "turnId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "description": "下注或加注",
+              "properties": {
+                "actionType": {
+                  "enum": [
+                    "BET",
+                    "RAISE"
+                  ]
+                },
+                "raiseTo": {
+                  "$ref": "models.schema.json#/$defs/Chips"
+                }
+              },
+              "required": [
+                "actionType",
+                "raiseTo"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "description": "其余动作不能附带raiseTo",
+              "properties": {
+                "actionType": {
+                  "enum": [
+                    "FOLD",
+                    "CHECK",
+                    "CALL",
+                    "ALL_IN"
+                  ]
+                }
+              },
+              "required": [
+                "actionType"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "handId",
+        "turnId",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "MATCH_SURRENDERCommand": {
+      "type": "object",
+      "description": "客户端命令 MATCH_SURRENDER",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "MATCH_SURRENDER"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "payload": {
+          "type": "object",
+          "description": "整场认输申请",
+          "properties": {
+            "matchId": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            }
+          },
+          "required": [
+            "matchId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "LEAVE_ROOMCommand": {
+      "type": "object",
+      "description": "客户端命令 LEAVE_ROOM",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "LEAVE_ROOM"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "payload": {
+          "type": "object",
+          "description": "离开房间",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "PERSISTENCE_RETRYCommand": {
+      "type": "object",
+      "description": "客户端命令 PERSISTENCE_RETRY",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "PERSISTENCE_RETRY"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "expectedVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "payload": {
+          "type": "object",
+          "description": "重试当前待保存操作，不需要不存在的handId",
+          "properties": {
+            "operationId": {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            }
+          },
+          "required": [
+            "operationId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "expectedVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "SNAPSHOT_REQUESTCommand": {
+      "type": "object",
+      "description": "客户端命令 SNAPSHOT_REQUEST",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "SNAPSHOT_REQUEST"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "payload": {
+          "type": "object",
+          "description": "请求本人快照",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "PINGCommand": {
+      "type": "object",
+      "description": "客户端命令 PING",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "PING"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "payload": {
+          "type": "object",
+          "description": "心跳",
+          "properties": {
+            "clientTime": {
+              "$ref": "models.schema.json#/$defs/Timestamp"
+            }
+          },
+          "required": [
+            "clientTime"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "ClientMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/READY_MATCHCommand"
+        },
+        {
+          "$ref": "#/$defs/START_MATCHCommand"
+        },
+        {
+          "$ref": "#/$defs/GAME_ACTIONCommand"
+        },
+        {
+          "$ref": "#/$defs/MATCH_SURRENDERCommand"
+        },
+        {
+          "$ref": "#/$defs/LEAVE_ROOMCommand"
+        },
+        {
+          "$ref": "#/$defs/PERSISTENCE_RETRYCommand"
+        },
+        {
+          "$ref": "#/$defs/SNAPSHOT_REQUESTCommand"
+        },
+        {
+          "$ref": "#/$defs/PINGCommand"
+        }
+      ]
+    },
+    "CONNECTION_READYEvent": {
+      "type": "object",
+      "description": "服务端事件 CONNECTION_READY",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "CONNECTION_READY"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "连接建立",
+          "properties": {
+            "userId": {
+              "$ref": "models.schema.json#/$defs/DbId"
+            },
+            "currentRoomId": {
+              "anyOf": [
+                {
+                  "$ref": "models.schema.json#/$defs/Uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "userId",
+            "currentRoomId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "COMMAND_ACKEvent": {
+      "type": "object",
+      "description": "服务端事件 COMMAND_ACK",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "COMMAND_ACK"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "命令确认",
+          "properties": {
+            "status": {
+              "enum": [
+                "ACCEPTED",
+                "REJECTED"
+              ]
+            },
+            "code": {
+              "enum": [
+                "OK",
+                "VALIDATION_ERROR",
+                "UNAUTHENTICATED",
+                "CSRF_INVALID",
+                "FORBIDDEN",
+                "USERNAME_EXISTS",
+                "INVALID_CREDENTIALS",
+                "ROOM_NOT_FOUND",
+                "ROOM_FULL",
+                "ALREADY_IN_ROOM",
+                "MATCH_STARTED",
+                "NOT_HOST",
+                "NOT_READY",
+                "CAPACITY_NOT_ENABLED",
+                "NOT_YOUR_TURN",
+                "TURN_EXPIRED",
+                "STALE_VERSION",
+                "HAND_MISMATCH",
+                "ILLEGAL_ACTION",
+                "INVALID_RAISE",
+                "REQUEST_ID_CONFLICT",
+                "DECK_INVALID",
+                "VERSION_CONFLICT",
+                "RESOURCE_NOT_FOUND",
+                "TEMPLATE_LIMIT",
+                "MATCH_END_PENDING",
+                "PERSISTENCE_UNAVAILABLE",
+                "RATE_LIMITED",
+                "MESSAGE_TOO_LARGE",
+                "INVALID_MESSAGE",
+                "INTERNAL_ERROR",
+                "PERSISTENCE_OPERATION_MISMATCH"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "acceptedVersion": {
+              "anyOf": [
+                {
+                  "$ref": "models.schema.json#/$defs/Version"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "code",
+            "message",
+            "acceptedVersion"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "ACCEPTED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "code": {
+                    "const": "OK"
+                  },
+                  "acceptedVersion": {
+                    "$ref": "models.schema.json#/$defs/Version"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "code": {
+                    "$ref": "models.schema.json#/$defs/ErrorCode"
+                  },
+                  "acceptedVersion": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "status": {
+                    "const": "ACCEPTED"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stateVersion": {
+                "$ref": "models.schema.json#/$defs/Version"
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "data": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "ROOM_NOT_FOUND",
+                        "FORBIDDEN"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "stateVersion": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "code": {
+                        "const": "REQUEST_ID_CONFLICT"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "stateVersion": {
+                    "anyOf": [
+                      {
+                        "$ref": "models.schema.json#/$defs/Version"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "stateVersion": {
+                    "$ref": "models.schema.json#/$defs/Version"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ROOM_SNAPSHOTEvent": {
+      "type": "object",
+      "description": "服务端事件 ROOM_SNAPSHOT",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "ROOM_SNAPSHOT"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "stateVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "$ref": "models.schema.json#/$defs/RoomSnapshot"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "ROOM_CLOSEDEvent": {
+      "type": "object",
+      "description": "服务端事件 ROOM_CLOSED",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "ROOM_CLOSED"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "房间关闭",
+          "properties": {
+            "reason": {
+              "enum": [
+                "EMPTY",
+                "IDLE",
+                "SERVER_SHUTDOWN"
+              ]
+            }
+          },
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "SESSION_EXPIREDEvent": {
+      "type": "object",
+      "description": "服务端事件 SESSION_EXPIRED",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "SESSION_EXPIRED"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "会话失效",
+          "properties": {
+            "code": {
+              "const": "UNAUTHENTICATED"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "PONGEvent": {
+      "type": "object",
+      "description": "服务端事件 PONG",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "PONG"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "心跳回复",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "ERROREvent": {
+      "type": "object",
+      "description": "服务端事件 ERROR",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "ERROR"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stateVersion": {
+          "anyOf": [
+            {
+              "$ref": "models.schema.json#/$defs/Version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "协议级失败",
+          "properties": {
+            "code": {
+              "$ref": "models.schema.json#/$defs/ErrorCode"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "traceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "traceId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "ServerMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CONNECTION_READYEvent"
+        },
+        {
+          "$ref": "#/$defs/COMMAND_ACKEvent"
+        },
+        {
+          "$ref": "#/$defs/ROOM_SNAPSHOTEvent"
+        },
+        {
+          "$ref": "#/$defs/ROOM_CLOSEDEvent"
+        },
+        {
+          "$ref": "#/$defs/SESSION_EXPIREDEvent"
+        },
+        {
+          "$ref": "#/$defs/PONGEvent"
+        },
+        {
+          "$ref": "#/$defs/ERROREvent"
+        },
+        {
+          "$ref": "#/$defs/ROOM_LEFTEvent"
+        }
+      ]
+    },
+    "ROOM_LEFTEvent": {
+      "type": "object",
+      "description": "定向离房终态；可在房间删除后重放给原申请账户",
+      "properties": {
+        "protocolVersion": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "ROOM_LEFT"
+        },
+        "requestId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "roomId": {
+          "$ref": "models.schema.json#/$defs/Uuid"
+        },
+        "stateVersion": {
+          "$ref": "models.schema.json#/$defs/Version"
+        },
+        "serverTime": {
+          "$ref": "models.schema.json#/$defs/Timestamp"
+        },
+        "data": {
+          "type": "object",
+          "description": "只解除接收者自己的房间绑定",
+          "properties": {
+            "reason": {
+              "enum": [
+                "VOLUNTARY",
+                "SURRENDER_COMPLETE",
+                "MATCHMAKING_CANCELLED"
+              ]
+            },
+            "releasedSeat": {
+              "$ref": "models.schema.json#/$defs/Seat"
+            }
+          },
+          "required": [
+            "reason",
+            "releasedSeat"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "type",
+        "requestId",
+        "roomId",
+        "stateVersion",
+        "serverTime",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ClientMessage"
+    },
+    {
+      "$ref": "#/$defs/ServerMessage"
+    }
+  ]
+}

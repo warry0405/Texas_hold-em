@@ -1,0 +1,21 @@
+{
+  "http_operations": 23,
+  "client_commands": 8,
+  "server_events": 7,
+  "shared_models": 87,
+  "fixtures": 180,
+  "negative_fixtures": 16,
+  "issues": [],
+  "scope": "documentation subset validation; no running application tested",
+  "stage": "documentation_review_0.2",
+  "date": "2026-10-17",
+  "full_openapi_standard_validator": "not_run; standard dependency unavailable in current environment",
+  "application_build_and_runtime_tests": "not_run; product code not created",
+  "source_sha256": {
+    "docs\\contracts\\examples.json": "519c6d6456041ab686f1f8664482eae827027516ac7bc3ea46d08421a24a69ab",
+    "docs\\contracts\\models.schema.json": "e95b59b9b5c0b22aab660b3f803b1b0317f40dbd8213c48b35fe08a909a65d6c",
+    "docs\\contracts\\openapi.json": "e6b51e1e4afc862e36b94488d94d2b3c454fdf649d660e507335aa20255cbac0",
+    "docs\\contracts\\traceability.json": "6a0d60de2b6e4e2f2afe4b1e1dbfd3a86b52b5cddb979d2b0d19df7c2db4736a",
+    "docs\\contracts\\websocket.schema.json": "05aee465ba00321fa561c47e98a6af44b0e7c1ca16f39582b74f12d32769813e"
+  }
+}

@@ -1,0 +1,1 @@
+Demo stopped. In-memory games are cleared.
